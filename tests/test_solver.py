@@ -17,8 +17,10 @@ import astropy.units as u
 import numpy as np
 from numpy.testing import assert_allclose
 import pandas as pd
+import pytest
 
 from tests.constants import TEST_DATA_ROOT
+from gaiasupdate.metrics import f_test_of_additional_parameter
 from gaiasupdate.solver import DesignEquation, decay_downweight, huber_downweight
 
 logger = logging.getLogger()
@@ -804,3 +806,13 @@ def test_huber_downweight():
 
     computed_weight = huber_downweight(z, scale_factor=scale_factor)
     assert_allclose(expected_weight, computed_weight)
+
+
+def test_f_test_rejects_zero_residual_degrees_of_freedom():
+    with pytest.raises(ValueError, match='residual degree of freedom'):
+        f_test_of_additional_parameter(5, 3, 10.0, 5, 8.0)
+
+
+def test_f_test_rejects_negative_residual_degrees_of_freedom():
+    with pytest.raises(ValueError, match='residual degree of freedom'):
+        f_test_of_additional_parameter(5, 3, 10.0, 6, 8.0)

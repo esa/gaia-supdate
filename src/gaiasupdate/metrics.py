@@ -256,12 +256,14 @@ def f_test_of_additional_parameter(n_measurements: int, n_parameters_1: int, chi
         Probability.
 
     """
-    nu1 = n_parameters_2 - n_parameters_1
-    nu2 = n_measurements - n_parameters_2  # degrees of freedom
-
     # the self.model has to be simpler than the other.model
     if np.any(n_parameters_1 >= n_parameters_2):
         raise ValueError('First model has to be simpler than second model.')
+
+    nu1 = n_parameters_2 - n_parameters_1
+    nu2 = n_measurements - n_parameters_2  # degrees of freedom
+    if np.any(nu2 <= 0):
+        raise ValueError('The second model must have at least one residual degree of freedom.')
 
     if np.any(chi2_1 < chi2_2):
         logging.warning('Solution better with less parameters.')
