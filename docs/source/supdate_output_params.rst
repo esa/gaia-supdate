@@ -15,9 +15,11 @@
 Output parameters
 =================
 
-This is a descriptive summary of the output parameters of `supdate` method.
+This section provides a descriptive summary of the output parameters of the **supdate method**. The output parameters of the *supdate* method are described below.
 
-When `supdate` is executed without the arguments *model* and *compute_excess_noise*, the default behaviour computes the astrometric parameters as in DR4, which uses Heaviside’s weights and is not recomputing the excess source noise of the observations.
+When *supdate* is executed without the arguments model and compute_excess_noise, the default behaviour is to compute the astrometric parameters as in DR4, using Heaviside weights and without recomputing the excess source noise of the observations.
+
+The output description of the **perspective_acceleration** method is the same as for the *supdate method*, except that the sixth element of the astrometric parameters array is radial proper motion instead of pseudocolour.
 
 
 | **model**  

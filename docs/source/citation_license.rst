@@ -30,7 +30,7 @@ License
 
 The details of the license of this package can be found in the file `LICENSE.txt <https://github.com/esa/gaia-supdate/blob/main/LICENSE.txt>`__ in this package.
 
-`European Space Agency Public License (ESA-PL) Permissive (Type 3) - v2.4 <https://essr.esa.int/license/european-space-agency-public-license-v2-4-permissive-type-3>`__.
+`European Space Agency Public License (ESA-PL) Permissive - v2.5 <https://essr.esa.int/license/european-space-agency-public-license-esa-pl-permissive-v2-5>`__.
 
 
 

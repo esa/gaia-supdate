@@ -42,8 +42,8 @@ def test_gacs_interface_single_source(dataformat):
 
     if dataformat in ['fits']:
         # handle boolean columns
-        epoch_astrometry_df['used_by_agis_al'] = epoch_astrometry_df['used_by_agis_al'].apply(lambda x: [a == 84 for a in x])
-        epoch_astrometry_df['used_by_agis_ac'] = epoch_astrometry_df['used_by_agis_ac'].apply(lambda x: [a == 84 for a in x])
+        epoch_astrometry_df['used_by_agis_al'] = epoch_astrometry_df['used_by_agis_al'].apply(lambda x: [(a == 84) or (a == True) for a in x])
+        epoch_astrometry_df['used_by_agis_ac'] = epoch_astrometry_df['used_by_agis_ac'].apply(lambda x: [(a == 84) or (a == True) for a in x])
 
     # Load the data into the appropriate GaiaEpochAstrometry object, which flattens the array columns etc.
     if dataformat in ['parquet']:

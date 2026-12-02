@@ -10,9 +10,9 @@
 [![License: ESA permissive](https://img.shields.io/badge/ESA%20Public%20License-Permissive-blue.svg)](https://github.com/esa/gaia-supdate/blob/main/LICENSE.txt)
 [![pipeline status](https://github.com/esa/gaia-supdate/actions/workflows/ci_run_tests.yml/badge.svg)](https://github.com/esa/gaia-supdate/actions/workflows/ci_run_tests.yml)
 [![Documentation](https://github.com//esa/gaia-supdate/actions/workflows/ci_build_documentation.yml/badge.svg)](https://esa.github.io/gaia-supdate)
-[![DOI](https://zenodo.org/badge/1251355888.svg)](https://doi.org/10.5281/zenodo.20924676)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.20924676-blue)](https://doi.org/10.5281/zenodo.20924676)
 
-<img src="https://esa.github.io/gaia-supdate/_images/gaia_mission_logo.png" alt="drawing" width="200"/>
+<img src="docs/source/_static/gaia_mission_logo.png" alt="drawing" width="200"/>
 
 # gaiasupdate
 
@@ -60,8 +60,13 @@ pip install gaiasupdate
 
 A notebook to show how to use `gaiasupdate` to compute source astrometric parameters from epoch astrometry data can be found at https://github.com/esa/gaia-jupyter-notebooks/tree/main/data-release-4-tutorials
 
-There are also tests included in this package to show:
-- how to produce the astrometric parameters of a source using epoch data: [Test source update](https://github.com/esa/gaia-supdate/blob/main/tests/test_constrained_colour_update.py)
+There are also [tests](https://github.com/esa/gaia-supdate/tree/main/tests) included in this package to show:
+- the computation of astrometric parameters as DR4;
+- the computation of astrometric parameters including perspective acceleration;
+- the computation of astrometric solutions for crowded fields;
+- the possibility of merging epoch astrometry data from several sources by changing the reference position;
+- connecting to the Gaia Archive and retrieving epoch astrometry data;
+- among other examples.
 
 ### Documentation
 
@@ -70,7 +75,7 @@ The package documentation can be found at https://esa.github.io/gaia-supdate.
 
 ### Citation
 
-If you make use of `gaiasupdate` in your research or otherwise, we would appreciate a citation of [![DOI](https://zenodo.org/badge/1251355888.svg)](https://doi.org/10.5281/zenodo.20924676) and an acknowledgement along the lines of: 
+If you make use of `gaiasupdate` in your research or otherwise, we would appreciate a citation of [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.20924676-blue)](https://doi.org/10.5281/zenodo.20924676) and an acknowledgement along the lines of: 
 
 "This work made use of the `gaiasupdate` package that is described at https://www.cosmos.esa.int/web/gaia/gaia-source-update.
 
@@ -85,6 +90,6 @@ This code was written by A. Delgado and J. Sahlmann with contributions by A. Bom
 
 The details of the license of this package can be found in the file [LICENSE.txt](https://github.com/esa/gaia-supdate/blob/main/LICENSE.txt).
 
-[European Space Agency Public License (ESA-PL) Permissive (Type 3) – v2.4](https://essr.esa.int/license/european-space-agency-public-license-v2-4-permissive-type-3).
+[European Space Agency Public License (ESA-PL) Permissive – v2.5](https://essr.esa.int/license/european-space-agency-public-license-esa-pl-permissive-v2-5).
 
 

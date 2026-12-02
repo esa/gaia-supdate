@@ -1,4 +1,4 @@
-European Space Agency Public License (ESA-PL) Permissive (Type 3) - v2.4
+European Space Agency Public License (ESA-PL) Permissive - v2.5
 
 1 Definitions
 1.1 "Contributor" means (a) the individual or legal entity that originally creates or later modifies the Software and (b) each subsequent individual or legal entity that creates or contributes to the creation of Modifications.
@@ -24,7 +24,7 @@ The Licensor, and each Contributor in respect of such Contributor's Modification
  - Distribute, sublicense, lend and rent the Software.
 The license grant is perpetual and irrevocable, unless terminated pursuant to Sec. 8.
 2.2 Patents
-Each Contributor in respect of such Contributor's Modifications, hereby grants You a world-wide, royalty-free, non-exclusive, sub-licensable license under Patent Claims to the extent necessary to make use of the rights granted under Sec. 2.1, including but not limited to make, have made, use, sell, offer for sale, import, export and Distribute such Contributor's Modifications and the combination of such Contributor’s Modifications with the Contributor Version (collectively called the "Patent Licensed Version" of the Software).
+Each Contributor in respect of such Contributor's Modifications, hereby grants You a world-wide, royalty-free, non-exclusive, sub-licensable license under Patent Claims to the extent necessary to make use of the rights granted under Sec. 2.1, including but not limited to make, have made, use, sell, offer for sale, import, export and Distribute such Contributor's Modifications and the combination of such Contributor's Modifications with the Contributor Version (collectively called the "Patent Licensed Version" of the Software).
 No patent license is granted for claims that are infringed:
  - only as a consequence of further modification of the Patent Licensed Version; or
  - by the combination of the Patent Licensed Version with other software or other devices or hardware, unless such combination was an intended use case of the Patent Licensed Version (e.g. a general purpose library is intended to be used with other software, a satellite navigation software is intended to be used with appropriate hardware); or
@@ -67,7 +67,7 @@ You acknowledge that continuing to use the Software knowing that such use infrin
 9.2 Any dispute arising out of this License shall be finally settled in accordance with the Rules of Arbitration of the International Chamber of Commerce by one or more arbitrators designated in conformity with those rules. Arbitration proceedings shall take place in Cologne, Germany. The award shall be final and binding on the parties, no appeal shall lie against it. The enforcement of the award shall be governed by the rules of procedure in force in the state/country in which it is to be executed.
 9.3 For the avoidance of doubt, You are solely responsible for compliance with current applicable requirements of national laws. The Software can be subject to export control laws. If You export the Software it is your responsibility to comply with all export control laws. This may include different requirements, as e.g. registering the Software with the local authorities.
 9.4 If it is impossible for You to comply with any of the terms of this License due to statute, judicial order or regulation You must:
-(a)  comply with the terms of this License to the maximum extent possible; and
+(a) comply with the terms of this License to the maximum extent possible; and
 (b) describe the limitations and the Object Code and/or Source Code they affect. Such description must be included in the LEGAL notice described in Section 4. Except to the extent prohibited by statute or regulation, such description must be sufficiently detailed for an average recipient to be able to understand it.
 
 10 Miscellaneous
@@ -76,4 +76,4 @@ You acknowledge that continuing to use the Software knowing that such use infrin
 10.3 If any provision of this License is held invalid or unenforceable, the remaining provisions of this License shall not be affected. The invalid or unenforceable provision shall be construed and/or reformed to the extent necessary to make it enforceable and valid.
 
 
-[1] As of January 2020 the Member States are Austria, Belgium, Czech Republic, Denmark, Estonia, Finland, France, Germany, Greece, Hungary, Ireland, Italy, Luxembourg, The Netherlands, Norway, Poland, Portugal, Romania, Spain, Sweden, Switzerland and the United Kingdom.
+[1] As of January 2025, the Member States are Austria, Belgium, Czech Republic, Denmark, Estonia, Finland, France, Germany, Greece, Hungary, Ireland, Italy, Luxembourg, The Netherlands, Norway, Poland, Portugal, Romania, Slovenia, Spain, Sweden, Switzerland and the United Kingdom.

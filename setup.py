@@ -11,5 +11,4 @@ from setuptools import setup
 
 setup(
     name="gaiasupdate",
-    use_scm_version=True,
 )
