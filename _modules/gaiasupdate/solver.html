@@ -5,14 +5,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>gaiasupdate.solver &mdash; gaiasupdate 0.1.2 documentation</title>
+  <title>gaiasupdate.solver &mdash; gaiasupdate 1.1.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=e5353d3f"></script>
+      <script src="../../_static/documentation_options.js?v=b3e8092d"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/js/theme.js"></script>
@@ -85,12 +85,12 @@
   <h1>Source code for gaiasupdate.solver</h1><div class="highlight"><pre>
 <span></span><span class="c1">#   Copyright (c) European Space Agency, 2026.</span>
 <span class="c1">#</span>
-<span class="c1">#   This file is subject to the terms and conditions defined in file &quot;LICENSE.txt&quot;, which</span>
+<span class="c1">#   This file is subject to the terms and conditions defined in file "LICENSE.txt", which</span>
 <span class="c1">#   is part of this source code package. No part of the package, including</span>
 <span class="c1">#   this file, may be copied, modified, propagated, or distributed except according to</span>
-<span class="c1">#   the terms contained in the file &quot;LICENSE.txt&quot;.</span>
+<span class="c1">#   the terms contained in the file "LICENSE.txt".</span>
 
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 <span class="sd">Module for solving systems of linear equations.</span>
 
 <span class="sd">These methods are equivalent to the Java implementation in the Gaia AGIS processing software.</span>
@@ -100,7 +100,7 @@
 <span class="sd">credit authors that contributed to this code:</span>
 <span class="sd">Sahlmann, Bombrun, Lindegren</span>
 
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">OrderedDict</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">copy</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
@@ -116,7 +116,7 @@
 <div class="viewcode-block" id="decay_downweight">
 <a class="viewcode-back" href="../../gaiasupdate.html#gaiasupdate.solver.decay_downweight">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">decay_downweight</span><span class="p">(</span><span class="n">z</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">scale_factor</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return weight.</span>
+<span class="w">    </span><span class="sd">"""Return weight.</span>
 
 <span class="sd">    See gaia.cu3.agistools.algo.observations.DecayDownweight.downweight(double, double).</span>
 
@@ -132,7 +132,7 @@
 <span class="sd">    ndarray</span>
 <span class="sd">        Array of decay downweights</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">a</span> <span class="o">=</span> <span class="mf">1.77373519609519</span>
     <span class="n">b</span> <span class="o">=</span> <span class="mf">1.14161463726663</span>
     <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">scale_factor</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">z</span><span class="p">))</span>
@@ -149,7 +149,7 @@
 <div class="viewcode-block" id="huber_downweight">
 <a class="viewcode-back" href="../../gaiasupdate.html#gaiasupdate.solver.huber_downweight">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">huber_downweight</span><span class="p">(</span><span class="n">z</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">scale_factor</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return weight.</span>
+<span class="w">    </span><span class="sd">"""Return weight.</span>
 
 <span class="sd">    See gaia.cu3.agistools.algo.observations.HuberDownweight</span>
 
@@ -165,7 +165,7 @@
 <span class="sd">    ndarray</span>
 <span class="sd">        Array of Huber downweights</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">c</span> <span class="o">=</span> <span class="mf">2.0</span>
     <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">scale_factor</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">z</span><span class="p">))</span>
     <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">piecewise</span><span class="p">(</span><span class="n">x</span><span class="p">,</span>
@@ -179,19 +179,19 @@
 <span class="c1"># Parameters of the AGIS solver</span>
 <span class="c1"># cf. gaia.cu3.agistools.algo.gis.source.SourceUpdateStatistics.Options</span>
 <span class="n">AGIS_SOLVER_OPTIONS</span> <span class="o">=</span> <span class="p">{}</span>
-<span class="n">AGIS_SOLVER_OPTIONS</span><span class="p">[</span><span class="s1">&#39;downweighter&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">decay_downweight</span>
-<span class="n">AGIS_SOLVER_OPTIONS</span><span class="p">[</span><span class="s1">&#39;downweightLimit&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.2</span>
-<span class="n">AGIS_SOLVER_OPTIONS</span><span class="p">[</span><span class="s1">&#39;tolEsvExcess&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1e-6</span>
-<span class="n">AGIS_SOLVER_OPTIONS</span><span class="p">[</span><span class="s1">&#39;maxIterExcess&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="mi">10</span>
-<span class="n">AGIS_SOLVER_OPTIONS</span><span class="p">[</span><span class="s1">&#39;dfWeight&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.0</span>
-<span class="n">AGIS_SOLVER_OPTIONS</span><span class="p">[</span><span class="s1">&#39;maxIterRobust&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="n">AGIS_SOLVER_OPTIONS</span><span class="p">[</span><span class="s1">&#39;tolEsvRobust&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1e-6</span>
+<span class="n">AGIS_SOLVER_OPTIONS</span><span class="p">[</span><span class="s1">'downweighter'</span><span class="p">]</span> <span class="o">=</span> <span class="n">decay_downweight</span>
+<span class="n">AGIS_SOLVER_OPTIONS</span><span class="p">[</span><span class="s1">'downweightLimit'</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.2</span>
+<span class="n">AGIS_SOLVER_OPTIONS</span><span class="p">[</span><span class="s1">'tolEsvExcess'</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1e-6</span>
+<span class="n">AGIS_SOLVER_OPTIONS</span><span class="p">[</span><span class="s1">'maxIterExcess'</span><span class="p">]</span> <span class="o">=</span> <span class="mi">10</span>
+<span class="n">AGIS_SOLVER_OPTIONS</span><span class="p">[</span><span class="s1">'dfWeight'</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.0</span>
+<span class="n">AGIS_SOLVER_OPTIONS</span><span class="p">[</span><span class="s1">'maxIterRobust'</span><span class="p">]</span> <span class="o">=</span> <span class="mi">30</span>
+<span class="n">AGIS_SOLVER_OPTIONS</span><span class="p">[</span><span class="s1">'tolEsvRobust'</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1e-6</span>
 
 
 <div class="viewcode-block" id="estimate_excess_noise">
 <a class="viewcode-back" href="../../gaiasupdate.html#gaiasupdate.solver.estimate_excess_noise">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">estimate_excess_noise</span><span class="p">(</span><span class="n">residuals</span><span class="p">,</span> <span class="n">sigmas</span><span class="p">,</span> <span class="n">weights</span><span class="p">,</span> <span class="n">nu</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Estimate the excess noise from given residuals.</span>
+<span class="w">    </span><span class="sd">"""Estimate the excess noise from given residuals.</span>
 
 <span class="sd">    See Equation 64 of Lindegren at al. 2012, A&amp;A, 538, A78.</span>
 
@@ -211,7 +211,7 @@
 <span class="sd">    narray</span>
 <span class="sd">        Array containing the excess noise estimation.</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">y</span> <span class="o">=</span> <span class="mi">0</span>
     <span class="n">sy</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">weights</span> <span class="o">*</span> <span class="n">residuals</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">/</span> <span class="p">(</span><span class="n">sigmas</span> <span class="o">**</span> <span class="mi">2</span><span class="p">))</span>
     <span class="k">if</span> <span class="n">sy</span> <span class="o">&lt;</span> <span class="n">nu</span><span class="p">:</span>
@@ -229,7 +229,7 @@
 <div class="viewcode-block" id="robust_dispersion_estimate">
 <a class="viewcode-back" href="../../gaiasupdate.html#gaiasupdate.solver.robust_dispersion_estimate">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">robust_dispersion_estimate</span><span class="p">(</span><span class="n">residuals</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return half the intersextile range according to procedure P3 of LL83 (Eq. 22).</span>
+<span class="w">    </span><span class="sd">"""Return half the intersextile range according to procedure P3 of LL83 (Eq. 22).</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -241,7 +241,7 @@
 <span class="sd">    float</span>
 <span class="sd">        The dispersion estimate.</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">quantiles</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="n">residuals</span><span class="p">,</span> <span class="p">[</span><span class="mi">1</span> <span class="o">/</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">3</span> <span class="o">/</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">5</span> <span class="o">/</span> <span class="mi">6</span><span class="p">])</span>
     <span class="k">return</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">quantiles</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">-</span> <span class="n">quantiles</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">quantiles</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span></div>
 
@@ -251,7 +251,7 @@
 <a class="viewcode-back" href="../../gaiasupdate.html#gaiasupdate.solver.solve_linear_equations">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">solve_linear_equations</span><span class="p">(</span><span class="n">design_matrix_coefficients</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">dependent_variable</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
                            <span class="n">dependent_variable_error</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">weights</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">excess_noise</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">0</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Use matrix inversion to solve the linear equations using least-squares.</span>
+<span class="w">    </span><span class="sd">"""Use matrix inversion to solve the linear equations using least-squares.</span>
 
 <span class="sd">    Note</span>
 <span class="sd">    ----</span>
@@ -279,7 +279,7 @@
 <span class="sd">    ndarray</span>
 <span class="sd">        Inverse of the solution parameter covariance matrix.</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">D</span> <span class="o">=</span> <span class="n">design_matrix_coefficients</span>
     <span class="n">h</span> <span class="o">=</span> <span class="n">dependent_variable</span>
 
@@ -288,17 +288,17 @@
     <span class="n">total_variance</span> <span class="o">=</span> <span class="n">dependent_variable_error</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">+</span> <span class="n">excess_noise</span> <span class="o">**</span> <span class="mi">2</span>
     <span class="n">weight_parameters</span> <span class="o">=</span> <span class="n">weights</span> <span class="o">/</span> <span class="n">total_variance</span>  <span class="c1"># obsWeight in BasicSourceUpdateCalculator</span>
 
-    <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;solve_linear_equations: </span><span class="se">\t</span><span class="s1"> excess_noise=</span><span class="si">{</span><span class="n">excess_noise</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
-    <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;solve_linear_equations: </span><span class="se">\t</span><span class="s1"> weights=</span><span class="si">{</span><span class="n">weights</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
-    <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;solve_linear_equations: </span><span class="se">\t</span><span class="s1"> total_variance=</span><span class="si">{</span><span class="n">total_variance</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
-    <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;solve_linear_equations: </span><span class="se">\t</span><span class="s1"> weight_parameters (obsWeight)=</span><span class="si">{</span><span class="n">weight_parameters</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+    <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s1">'solve_linear_equations: </span><span class="se">\t</span><span class="s1"> excess_noise=</span><span class="si">{</span><span class="n">excess_noise</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+    <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s1">'solve_linear_equations: </span><span class="se">\t</span><span class="s1"> weights=</span><span class="si">{</span><span class="n">weights</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+    <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s1">'solve_linear_equations: </span><span class="se">\t</span><span class="s1"> total_variance=</span><span class="si">{</span><span class="n">total_variance</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+    <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s1">'solve_linear_equations: </span><span class="se">\t</span><span class="s1"> weight_parameters (obsWeight)=</span><span class="si">{</span><span class="n">weight_parameters</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
     <span class="n">WD</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">weight_parameters</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">D</span>
     <span class="n">wh</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">weight_parameters</span><span class="p">)</span> <span class="o">*</span> <span class="n">h</span>
     <span class="n">parameter_covariance_matrix_formal_inverse</span> <span class="o">=</span> <span class="n">WD</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">WD</span>  <span class="c1"># normalsFull in BasicSourceUpdateCalculator</span>
     <span class="n">r</span> <span class="o">=</span> <span class="n">WD</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">wh</span>
-    <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;solve_linear_equations: </span><span class="se">\t</span><span class="s1"> r=</span><span class="si">{</span><span class="n">r</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
-    <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;solve_linear_equations: </span><span class="se">\t</span><span class="s1"> parameter_covariance_matrix_formal_inverse &#39;</span>
-                  <span class="sa">f</span><span class="s1">&#39;(normalsFull)=</span><span class="si">{</span><span class="n">parameter_covariance_matrix_formal_inverse</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+    <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s1">'solve_linear_equations: </span><span class="se">\t</span><span class="s1"> r=</span><span class="si">{</span><span class="n">r</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+    <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s1">'solve_linear_equations: </span><span class="se">\t</span><span class="s1"> parameter_covariance_matrix_formal_inverse '</span>
+                  <span class="sa">f</span><span class="s1">'(normalsFull)=</span><span class="si">{</span><span class="n">parameter_covariance_matrix_formal_inverse</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
     <span class="n">parameters</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">parameter_covariance_matrix_formal_inverse</span><span class="p">,</span> <span class="n">r</span><span class="p">)</span>
     <span class="n">residuals</span> <span class="o">=</span> <span class="n">dependent_variable</span> <span class="o">-</span> <span class="n">design_matrix_coefficients</span> <span class="o">@</span> <span class="n">parameters</span>
 
@@ -309,7 +309,7 @@
 <div class="viewcode-block" id="get_sextiles">
 <a class="viewcode-back" href="../../gaiasupdate.html#gaiasupdate.solver.get_sextiles">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_sextiles</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return sextiles of input array.</span>
+<span class="w">    </span><span class="sd">"""Return sextiles of input array.</span>
 
 <span class="sd">    Note</span>
 <span class="sd">    ----</span>
@@ -334,7 +334,7 @@
 <span class="sd">    ndarray</span>
 <span class="sd">        Array containing the sextiles.</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">m</span> <span class="o">=</span> <span class="mi">6</span>
     <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
     <span class="n">xs</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
@@ -358,14 +358,14 @@
 <a class="viewcode-back" href="../../gaiasupdate.html#gaiasupdate.solver.DesignEquation">[docs]</a>
 <span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">DesignEquation</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Class to handle and solve linear equation systems like AGIS does.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Class to handle and solve linear equation systems like AGIS does."""</span>
 
-    <span class="n">_required_parameters</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;design_matrix_coefficients&#39;</span><span class="p">,</span> <span class="s1">&#39;dependent_variable&#39;</span><span class="p">,</span> <span class="s1">&#39;dependent_variable_error&#39;</span><span class="p">]</span>
-    <span class="n">_default_array_parameters</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;excess_attitude_noise&#39;</span><span class="p">:</span> <span class="mf">0.</span><span class="p">,</span> <span class="s1">&#39;weight&#39;</span><span class="p">:</span> <span class="mf">1.</span><span class="p">,</span> <span class="s1">&#39;weight_prior&#39;</span><span class="p">:</span> <span class="mf">1.</span><span class="p">}</span>
-    <span class="n">_default_parameters</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;n_outliers&#39;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">&#39;excess_source_variance&#39;</span><span class="p">:</span> <span class="mf">0.</span><span class="p">,</span> <span class="s1">&#39;n_solve&#39;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">&#39;gaussian_priors&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">}</span>
+    <span class="n">_required_parameters</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'design_matrix_coefficients'</span><span class="p">,</span> <span class="s1">'dependent_variable'</span><span class="p">,</span> <span class="s1">'dependent_variable_error'</span><span class="p">]</span>
+    <span class="n">_default_array_parameters</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'excess_attitude_noise'</span><span class="p">:</span> <span class="mf">0.</span><span class="p">,</span> <span class="s1">'weight'</span><span class="p">:</span> <span class="mf">1.</span><span class="p">,</span> <span class="s1">'weight_prior'</span><span class="p">:</span> <span class="mf">1.</span><span class="p">}</span>
+    <span class="n">_default_parameters</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'n_outliers'</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">'excess_source_variance'</span><span class="p">:</span> <span class="mf">0.</span><span class="p">,</span> <span class="s1">'n_solve'</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">'gaussian_priors'</span><span class="p">:</span> <span class="kc">None</span><span class="p">}</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parameters</span><span class="p">:</span> <span class="nb">dict</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialise the object.</span>
+<span class="w">        </span><span class="sd">"""Initialise the object.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -373,7 +373,7 @@
 <span class="sd">            Dictionary of inputs for constructing the design equation. The dictionary  must have</span>
 <span class="sd">            at least three entries as indicated by the `_required_parameters` attribute.</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">design_matrix_coefficients</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">dependent_variable</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">dependent_variable_error</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
@@ -399,19 +399,19 @@
                 <span class="nb">setattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
 
         <span class="c1"># compute excess_attitude_noise (epsilonA) when necessary</span>
-        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">&#39;observationVariance&#39;</span><span class="p">):</span>
+        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">'observationVariance'</span><span class="p">):</span>
             <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">observationVariance</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">observation_variances</span><span class="p">):</span>
-                <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;DesignEquation: excess_attitude_noise is not zero; &quot;</span>
-                              <span class="s2">&quot;recomputing and setting it.&quot;</span><span class="p">)</span>
+                <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"DesignEquation: excess_attitude_noise is not zero; "</span>
+                              <span class="s2">"recomputing and setting it."</span><span class="p">)</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">excess_attitude_noise</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">observationVariance</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">dependent_variable_error</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
                 <span class="n">np</span><span class="o">.</span><span class="n">testing</span><span class="o">.</span><span class="n">assert_allclose</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">observationVariance</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">observation_variances</span><span class="p">)</span>
 
-        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">&#39;model&#39;</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">False</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">model</span> <span class="o">=</span> <span class="s1">&#39;unnamed_model&#39;</span>
+        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">'model'</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">False</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">model</span> <span class="o">=</span> <span class="s1">'unnamed_model'</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">observation_variances</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the observation variances.</span>
+<span class="w">        </span><span class="sd">"""Return the observation variances.</span>
 
 <span class="sd">        Note</span>
 <span class="sd">        ----</span>
@@ -432,44 +432,44 @@
 <span class="sd">        ndarray</span>
 <span class="sd">            The observation variances.</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">obs_variances</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">dependent_variable_error</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">excess_attitude_noise</span><span class="o">**</span><span class="mi">2</span>
         <span class="k">return</span> <span class="n">obs_variances</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">n_measurements</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return current number of measurements.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Return current number of measurements."""</span>
         <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dependent_variable</span><span class="p">)</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">n_parameters</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return current number of parameters.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Return current number of parameters."""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">design_matrix_coefficients</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">n_degrees_of_freedom</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return current degrees of freedom.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Return current degrees of freedom."""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_measurements</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_parameters</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">n_effective_degrees_of_freedom</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return current effective degrees of freedom.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Return current effective degrees of freedom."""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_degrees_of_freedom</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_outliers</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">excess_source_noise</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return current excess source noise.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Return current excess source noise."""</span>
         <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">excess_source_variance</span><span class="p">)</span>
 
 <div class="viewcode-block" id="DesignEquation.solve">
 <a class="viewcode-back" href="../../gaiasupdate.html#gaiasupdate.solver.DesignEquation.solve">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">solve</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">solver</span><span class="o">=</span><span class="s1">&#39;agis&#39;</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Solve the equations and return results.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">solve</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">solver</span><span class="o">=</span><span class="s1">'agis'</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Solve the equations and return results.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        solver : str</span>
-<span class="sd">            the solver to be used, default is &#39;agis&#39;</span>
+<span class="sd">            the solver to be used, default is 'agis'</span>
 <span class="sd">        kwargs : dict</span>
 <span class="sd">            keyword arguments passed on to the solver code</span>
 
@@ -478,10 +478,10 @@
 <span class="sd">        dict</span>
 <span class="sd">            Solution parameters and auxiliary information</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">if</span> <span class="n">solver</span> <span class="o">==</span> <span class="s1">&#39;least_squares&#39;</span><span class="p">:</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">solver</span> <span class="o">==</span> <span class="s1">'least_squares'</span><span class="p">:</span>
             <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">solve_least_squares</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-        <span class="k">elif</span> <span class="n">solver</span> <span class="o">==</span> <span class="s1">&#39;agis&#39;</span><span class="p">:</span>
+        <span class="k">elif</span> <span class="n">solver</span> <span class="o">==</span> <span class="s1">'agis'</span><span class="p">:</span>
             <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">solve_like_agis</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">NotImplementedError</span></div>
@@ -490,7 +490,7 @@
 <div class="viewcode-block" id="DesignEquation.basic_source_update_calculator_solve">
 <a class="viewcode-back" href="../../gaiasupdate.html#gaiasupdate.solver.DesignEquation.basic_source_update_calculator_solve">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">basic_source_update_calculator_solve</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">cholesky</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">total_variance</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Use matrix inversion to solve the linear equations using least-squares.</span>
+<span class="w">        </span><span class="sd">"""Use matrix inversion to solve the linear equations using least-squares.</span>
 
 <span class="sd">        Note</span>
 <span class="sd">        ----</span>
@@ -516,20 +516,20 @@
 <span class="sd">        narray</span>
 <span class="sd">            Array of residuals.</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">normals_full</span><span class="p">,</span> <span class="n">rhs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">construct_full_normals</span><span class="p">(</span><span class="n">total_variance</span><span class="o">=</span><span class="n">total_variance</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">cholesky</span> <span class="ow">is</span> <span class="kc">False</span><span class="p">:</span>
             <span class="n">parameters</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">normals_full</span><span class="p">,</span> <span class="n">rhs</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;basic_source_update_calculator_solve using cho_solve&quot;</span><span class="p">)</span>
-            <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;basic_source_update_calculator_solve normals_full = </span><span class="si">{</span><span class="n">normals_full</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">5</span><span class="p">]</span><span class="si">}</span><span class="s2">...&quot;</span><span class="p">)</span>
+            <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"basic_source_update_calculator_solve using cho_solve"</span><span class="p">)</span>
+            <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">"basic_source_update_calculator_solve normals_full = </span><span class="si">{</span><span class="n">normals_full</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">5</span><span class="p">]</span><span class="si">}</span><span class="s2">..."</span><span class="p">)</span>
             <span class="n">c</span><span class="p">,</span> <span class="n">low</span> <span class="o">=</span> <span class="n">cho_factor</span><span class="p">(</span><span class="n">normals_full</span><span class="p">)</span>
-            <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;basic_source_update_calculator_solve c = </span><span class="si">{</span><span class="n">c</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-            <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;basic_source_update_calculator_solve low = </span><span class="si">{</span><span class="n">low</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">"basic_source_update_calculator_solve c = </span><span class="si">{</span><span class="n">c</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">"basic_source_update_calculator_solve low = </span><span class="si">{</span><span class="n">low</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
             <span class="n">parameters</span> <span class="o">=</span> <span class="n">cho_solve</span><span class="p">((</span><span class="n">c</span><span class="p">,</span> <span class="n">low</span><span class="p">),</span> <span class="n">rhs</span><span class="p">)</span>
 
-        <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;basic_source_update_calculator_solve parameters = </span><span class="si">{</span><span class="n">parameters</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">"basic_source_update_calculator_solve parameters = </span><span class="si">{</span><span class="n">parameters</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="n">residuals</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">compute_residuals</span><span class="p">(</span><span class="n">parameters</span><span class="p">)</span>
 
         <span class="c1"># update counter</span>
@@ -540,7 +540,7 @@
 <div class="viewcode-block" id="DesignEquation.compute_residuals">
 <a class="viewcode-back" href="../../gaiasupdate.html#gaiasupdate.solver.DesignEquation.compute_residuals">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">compute_residuals</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parameters</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Compute the residuals given the input parameters.</span>
+<span class="w">        </span><span class="sd">"""Compute the residuals given the input parameters.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -552,46 +552,46 @@
 <span class="sd">        narray</span>
 <span class="sd">            The computed residuals.</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">dependent_variable</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">design_matrix_coefficients</span> <span class="o">@</span> <span class="n">parameters</span></div>
 
 
 <div class="viewcode-block" id="DesignEquation.get_postfit_residuals">
 <a class="viewcode-back" href="../../gaiasupdate.html#gaiasupdate.solver.DesignEquation.get_postfit_residuals">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_postfit_residuals</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return post-fit residuals.</span>
+<span class="w">        </span><span class="sd">"""Return post-fit residuals.</span>
 
 <span class="sd">        Note</span>
 <span class="sd">        ----</span>
 <span class="sd">        See Java method gaia.cu3.agistools.algo.gis.source.BasicSourceUpdateCalculator.getPostfitResiduals()</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">basic_source_update_calculator_solve</span><span class="p">()[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span></div>
 
 
 <div class="viewcode-block" id="DesignEquation.get_updates">
 <a class="viewcode-back" href="../../gaiasupdate.html#gaiasupdate.solver.DesignEquation.get_updates">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_updates</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the updates from the latest call to solve().</span>
+<span class="w">        </span><span class="sd">"""Return the updates from the latest call to solve().</span>
 
 <span class="sd">        Note</span>
 <span class="sd">        ----</span>
 <span class="sd">        See Java method gaia.cu3.agistools.algo.gis.source.BasicSourceUpdateCalculator.getUpdates()</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">basic_source_update_calculator_solve</span><span class="p">()[</span><span class="o">-</span><span class="mi">2</span><span class="p">]</span></div>
 
 
 <div class="viewcode-block" id="DesignEquation.get_prefit_residuals">
 <a class="viewcode-back" href="../../gaiasupdate.html#gaiasupdate.solver.DesignEquation.get_prefit_residuals">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_prefit_residuals</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return pre-fit residuals.</span>
+<span class="w">        </span><span class="sd">"""Return pre-fit residuals.</span>
 
 <span class="sd">        Note</span>
 <span class="sd">        ----</span>
 <span class="sd">        See Java method gaia.cu3.agistools.algo.gis.source.BasicSourceUpdateCalculator.getPrefitResiduals()</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">dependent_variable</span></div>
 
 
@@ -599,7 +599,7 @@
 <a class="viewcode-back" href="../../gaiasupdate.html#gaiasupdate.solver.DesignEquation.get_initial_dispersion_estimate">[docs]</a>
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_initial_dispersion_estimate</span><span class="p">(</span><span class="n">data</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return initial dispersion estimate of the input dataset.</span>
+<span class="w">        </span><span class="sd">"""Return initial dispersion estimate of the input dataset.</span>
 
 <span class="sd">        Note</span>
 <span class="sd">        ----</span>
@@ -615,7 +615,7 @@
 <span class="sd">        ndarray</span>
 <span class="sd">            Initial dispersion estimate of the input.</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">quantile_values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="p">[</span><span class="mi">1</span> <span class="o">/</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">2</span> <span class="o">/</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">3</span> <span class="o">/</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">4</span> <span class="o">/</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">5</span> <span class="o">/</span> <span class="mi">6</span><span class="p">])</span>
         <span class="k">return</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">quantile_values</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span> <span class="o">-</span> <span class="n">quantile_values</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">quantile_values</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span></div>
 
@@ -623,7 +623,7 @@
 <div class="viewcode-block" id="DesignEquation.compute_n_outliers">
 <a class="viewcode-back" href="../../gaiasupdate.html#gaiasupdate.solver.DesignEquation.compute_n_outliers">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">compute_n_outliers</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Compute the number of outliers based on weights and threshold.</span>
+<span class="w">        </span><span class="sd">"""Compute the number of outliers based on weights and threshold.</span>
 
 <span class="sd">        Note</span>
 <span class="sd">        ----</span>
@@ -634,27 +634,27 @@
 <span class="sd">        narray</span>
 <span class="sd">            n_outliers</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">downweights</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_downweights</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>  <span class="c1"># return downweight * downweight_prior</span>
-        <span class="n">n_outliers</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">downweights</span> <span class="o">&lt;</span> <span class="n">AGIS_SOLVER_OPTIONS</span><span class="p">[</span><span class="s1">&#39;downweightLimit&#39;</span><span class="p">])</span>
+        <span class="n">n_outliers</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">downweights</span> <span class="o">&lt;</span> <span class="n">AGIS_SOLVER_OPTIONS</span><span class="p">[</span><span class="s1">'downweightLimit'</span><span class="p">])</span>
         <span class="k">return</span> <span class="n">n_outliers</span></div>
 
 
 <div class="viewcode-block" id="DesignEquation.get_index_keep">
 <a class="viewcode-back" href="../../gaiasupdate.html#gaiasupdate.solver.DesignEquation.get_index_keep">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_index_keep</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the indices of the measurements that are not outliers.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Return the indices of the measurements that are not outliers."""</span>
         <span class="n">downweights</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_downweights</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
-        <span class="n">index_keep</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">downweights</span> <span class="o">&gt;=</span> <span class="n">AGIS_SOLVER_OPTIONS</span><span class="p">[</span><span class="s1">&#39;downweightLimit&#39;</span><span class="p">])[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">index_keep</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">downweights</span> <span class="o">&gt;=</span> <span class="n">AGIS_SOLVER_OPTIONS</span><span class="p">[</span><span class="s1">'downweightLimit'</span><span class="p">])[</span><span class="mi">0</span><span class="p">]</span>
         <span class="k">if</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">index_keep</span><span class="p">)</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">compute_n_outliers</span><span class="p">()</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">weight</span><span class="p">)):</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Number of outliers is inconsistent.&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Number of outliers is inconsistent."</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">index_keep</span></div>
 
 
 <div class="viewcode-block" id="DesignEquation.calculate_estimate">
 <a class="viewcode-back" href="../../gaiasupdate.html#gaiasupdate.solver.DesignEquation.calculate_estimate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate_estimate</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the solution estimate.</span>
+<span class="w">        </span><span class="sd">"""Calculate the solution estimate.</span>
 
 <span class="sd">        Note</span>
 <span class="sd">        ----</span>
@@ -667,7 +667,7 @@
 <span class="sd">        narray</span>
 <span class="sd">            Excess source noise significance.</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># try first with excess source variance = 0</span>
         <span class="n">excess_source_noise</span> <span class="o">=</span> <span class="mi">0</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">excess_source_variance</span> <span class="o">=</span> <span class="n">excess_source_noise</span><span class="o">**</span><span class="mi">2</span>
@@ -680,7 +680,7 @@
         <span class="n">sMin0</span> <span class="o">=</span> <span class="n">ssr</span>
 
         <span class="n">dof</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_effective_degrees_of_freedom</span>
-        <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;initial dof = </span><span class="si">{</span><span class="n">dof</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">"initial dof = </span><span class="si">{</span><span class="n">dof</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="c1"># iter_excess = 0</span>
         <span class="n">excess_source_noise_significance</span> <span class="o">=</span> <span class="mf">0.</span>
 
@@ -689,43 +689,43 @@
         <span class="k">if</span> <span class="p">(</span><span class="n">sMin0</span> <span class="o">&gt;</span> <span class="n">dof</span><span class="p">):</span>
             <span class="n">excess_source_variance_old</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">excess_source_variance</span>
             <span class="n">excess_source_noise_improved</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_initial_dispersion_estimate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">get_prefit_residuals</span><span class="p">())</span>
-            <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;self.get_initial_dispersion_estimate(self.get_prefit_residuals()) = </span><span class="se">\</span>
-<span class="s2">            </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">get_initial_dispersion_estimate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">get_prefit_residuals</span><span class="p">())</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">"self.get_initial_dispersion_estimate(self.get_prefit_residuals()) = </span><span class="se">\</span>
+<span class="s2">            </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">get_initial_dispersion_estimate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">get_prefit_residuals</span><span class="p">())</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
             <span class="n">excess_source_variance_improved</span> <span class="o">=</span> <span class="n">excess_source_noise_improved</span><span class="o">**</span><span class="mi">2</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">excess_source_variance</span> <span class="o">=</span> <span class="n">excess_source_variance_improved</span>
-            <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;self.excess_source_variance = </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">excess_source_variance</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">"self.excess_source_variance = </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">excess_source_variance</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
-            <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;calculate_estimate self.get_prefit_residuals() = </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">get_prefit_residuals</span><span class="p">()[</span><span class="mi">0</span><span class="p">:</span><span class="mi">4</span><span class="p">]</span><span class="si">}</span><span class="s2">...&quot;</span><span class="p">)</span>
-            <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;self.observation_variances = </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">observation_variances</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">4</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">"calculate_estimate self.get_prefit_residuals() = </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">get_prefit_residuals</span><span class="p">()[</span><span class="mi">0</span><span class="p">:</span><span class="mi">4</span><span class="p">]</span><span class="si">}</span><span class="s2">..."</span><span class="p">)</span>
+            <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">"self.observation_variances = </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">observation_variances</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">4</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
             <span class="n">downweights</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">calculate_downweights</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">get_prefit_residuals</span><span class="p">())</span>
-            <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;downweights!=1 = </span><span class="si">{</span><span class="n">downweights</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">downweights</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">]]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">"downweights!=1 = </span><span class="si">{</span><span class="n">downweights</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">downweights</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">]]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">weight</span> <span class="o">=</span> <span class="n">downweights</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">n_outliers</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">compute_n_outliers</span><span class="p">()</span>
             <span class="n">dof</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_effective_degrees_of_freedom</span>
-            <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;updated dof = </span><span class="si">{</span><span class="n">dof</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">"updated dof = </span><span class="si">{</span><span class="n">dof</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
             <span class="n">excess_source_variance_delta</span> <span class="o">=</span> <span class="n">excess_source_variance_improved</span> <span class="o">-</span> <span class="n">excess_source_variance_old</span>
-            <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Before robust loop: excess_source_variance_delta = </span><span class="se">\</span>
-<span class="s2">            </span><span class="si">{</span><span class="n">excess_source_variance_delta</span><span class="si">}</span><span class="s2">, excess_source_variance=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">excess_source_variance</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-            <span class="k">while</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">excess_source_variance_delta</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">AGIS_SOLVER_OPTIONS</span><span class="p">[</span><span class="s1">&#39;tolEsvRobust&#39;</span><span class="p">]</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">excess_source_variance</span><span class="p">)</span> \
-                    <span class="ow">and</span> <span class="p">(</span><span class="n">iterRobust</span> <span class="o">&lt;</span> <span class="n">AGIS_SOLVER_OPTIONS</span><span class="p">[</span><span class="s1">&#39;maxIterRobust&#39;</span><span class="p">]):</span>
-                <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Robust estimator iteration </span><span class="si">{</span><span class="n">iterRobust</span><span class="si">}</span><span class="s2">: excess_source_variance=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">excess_source_variance</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Before robust loop: excess_source_variance_delta = </span><span class="se">\</span>
+<span class="s2">            </span><span class="si">{</span><span class="n">excess_source_variance_delta</span><span class="si">}</span><span class="s2">, excess_source_variance=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">excess_source_variance</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">while</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">excess_source_variance_delta</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">AGIS_SOLVER_OPTIONS</span><span class="p">[</span><span class="s1">'tolEsvRobust'</span><span class="p">]</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">excess_source_variance</span><span class="p">)</span> \
+                    <span class="ow">and</span> <span class="p">(</span><span class="n">iterRobust</span> <span class="o">&lt;</span> <span class="n">AGIS_SOLVER_OPTIONS</span><span class="p">[</span><span class="s1">'maxIterRobust'</span><span class="p">]):</span>
+                <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Robust estimator iteration </span><span class="si">{</span><span class="n">iterRobust</span><span class="si">}</span><span class="s2">: excess_source_variance=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">excess_source_variance</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
                 <span class="n">iterRobust</span> <span class="o">+=</span> <span class="mi">1</span>
                 <span class="n">excess_source_variance_old</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">excess_source_variance</span>
                 <span class="n">excess_source_variance_improved</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_improved_estimate_of_excess_source_variance</span><span class="p">(</span><span class="n">dof</span><span class="p">)</span>
-                <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;excess_source_variance_improved = </span><span class="si">{</span><span class="n">excess_source_variance_improved</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-                <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Robust estimator iteration </span><span class="si">{</span><span class="n">iterRobust</span><span class="si">}</span><span class="s2">: </span><span class="se">\</span>
-<span class="s2">                self.get_improved_estimate_of_excess_source_variance(dof) = </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">get_improved_estimate_of_excess_source_variance</span><span class="p">(</span><span class="n">dof</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">"excess_source_variance_improved = </span><span class="si">{</span><span class="n">excess_source_variance_improved</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Robust estimator iteration </span><span class="si">{</span><span class="n">iterRobust</span><span class="si">}</span><span class="s2">: </span><span class="se">\</span>
+<span class="s2">                self.get_improved_estimate_of_excess_source_variance(dof) = </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">get_improved_estimate_of_excess_source_variance</span><span class="p">(</span><span class="n">dof</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
                 <span class="bp">self</span><span class="o">.</span><span class="n">excess_source_variance</span> <span class="o">=</span> <span class="n">excess_source_variance_improved</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">weight</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">calculate_downweights</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">get_postfit_residuals</span><span class="p">())</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">n_outliers</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">compute_n_outliers</span><span class="p">()</span>
                 <span class="n">dof</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_effective_degrees_of_freedom</span>
-                <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;iterRobust=</span><span class="si">{</span><span class="n">iterRobust</span><span class="si">}</span><span class="s2">: dof = </span><span class="si">{</span><span class="n">dof</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">"iterRobust=</span><span class="si">{</span><span class="n">iterRobust</span><span class="si">}</span><span class="s2">: dof = </span><span class="si">{</span><span class="n">dof</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
                 <span class="n">excess_source_variance_delta</span> <span class="o">=</span> <span class="n">excess_source_variance_improved</span> <span class="o">-</span> <span class="n">excess_source_variance_old</span>
-                <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Robust estimator iteration </span><span class="si">{</span><span class="n">iterRobust</span><span class="si">}</span><span class="s2">: excess_source_variance = </span><span class="se">\</span>
-<span class="s2">                </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">excess_source_variance</span><span class="si">}</span><span class="s2">; excess_source_variance_delta = </span><span class="si">{</span><span class="n">excess_source_variance_delta</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Robust estimator iteration </span><span class="si">{</span><span class="n">iterRobust</span><span class="si">}</span><span class="s2">: excess_source_variance = </span><span class="se">\</span>
+<span class="s2">                </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">excess_source_variance</span><span class="si">}</span><span class="s2">; excess_source_variance_delta = </span><span class="si">{</span><span class="n">excess_source_variance_delta</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
             <span class="n">excess_source_noise</span><span class="p">,</span> <span class="n">excess_source_noise_significance</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">calculate_excess_source_noise</span><span class="p">()</span>
 
@@ -735,7 +735,7 @@
 <div class="viewcode-block" id="DesignEquation.solve_like_agis">
 <a class="viewcode-back" href="../../gaiasupdate.html#gaiasupdate.solver.DesignEquation.solve_like_agis">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">solve_like_agis</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">total_variance</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Solve linear equations like AGIS.</span>
+<span class="w">        </span><span class="sd">"""Solve linear equations like AGIS.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -747,12 +747,12 @@
 <span class="sd">        dict</span>
 <span class="sd">            Dictionary with information on the solution.</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="n">total_variance</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">excess_source_noise</span><span class="p">,</span> <span class="n">excess_source_noise_significance</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">calculate_estimate</span><span class="p">()</span>
-            <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;solve_like_agis: excess_source_noise = </span><span class="si">{</span><span class="n">excess_source_noise</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">"solve_like_agis: excess_source_noise = </span><span class="si">{</span><span class="n">excess_source_noise</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">&#39;Computing direct solution using fixed weights and external total variance (no inner iterations).&#39;</span><span class="p">)</span>
+            <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">'Computing direct solution using fixed weights and external total variance (no inner iterations).'</span><span class="p">)</span>
             <span class="n">excess_source_noise</span> <span class="o">=</span> <span class="kc">None</span>
             <span class="n">excess_source_noise_significance</span> <span class="o">=</span> <span class="kc">None</span>
 
@@ -760,62 +760,62 @@
         <span class="n">parameter_covariance_matrix_formal_inverse</span><span class="p">,</span> <span class="n">rhs</span><span class="p">,</span> <span class="n">parameters</span><span class="p">,</span> <span class="n">residuals</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">basic_source_update_calculator_solve</span><span class="p">(</span><span class="n">total_variance</span><span class="o">=</span><span class="n">total_variance</span><span class="p">)</span>
 
         <span class="n">results</span> <span class="o">=</span> <span class="n">OrderedDict</span><span class="p">()</span>
-        <span class="n">results</span><span class="p">[</span><span class="s1">&#39;model&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span>
-        <span class="n">results</span><span class="p">[</span><span class="s1">&#39;solver&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;agis&#39;</span>
-        <span class="n">results</span><span class="p">[</span><span class="s1">&#39;parameters&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">parameters</span>
+        <span class="n">results</span><span class="p">[</span><span class="s1">'model'</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span>
+        <span class="n">results</span><span class="p">[</span><span class="s1">'solver'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'agis'</span>
+        <span class="n">results</span><span class="p">[</span><span class="s1">'parameters'</span><span class="p">]</span> <span class="o">=</span> <span class="n">parameters</span>
 
         <span class="c1"># keep  only ‘good’ (i.e. not strongly downweighted) observations for fit metric calculations</span>
         <span class="c1"># this is consistent with documentation:</span>
         <span class="c1"># https://gea.esac.esa.int/archive/documentation/GEDR3/Gaia_archive/chap_datamodel/sec_dm_main_tables/ssec_dm_gaia_source.html</span>
         <span class="n">index_keep</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_index_keep</span><span class="p">()</span>
-        <span class="n">results</span><span class="p">[</span><span class="s1">&#39;residuals&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">residuals</span><span class="p">[</span><span class="n">index_keep</span><span class="p">]</span>
+        <span class="n">results</span><span class="p">[</span><span class="s1">'residuals'</span><span class="p">]</span> <span class="o">=</span> <span class="n">residuals</span><span class="p">[</span><span class="n">index_keep</span><span class="p">]</span>
 
-        <span class="n">results</span><span class="p">[</span><span class="s1">&#39;index_keep&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">index_keep</span>
+        <span class="n">results</span><span class="p">[</span><span class="s1">'index_keep'</span><span class="p">]</span> <span class="o">=</span> <span class="n">index_keep</span>
 
         <span class="c1">#  optional: specify timestamps of used observations</span>
-        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">&#39;timestamps&#39;</span><span class="p">):</span>
-            <span class="n">results</span><span class="p">[</span><span class="s1">&#39;timestamps_of_used_observations&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">timestamps</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">index_keep</span><span class="p">]</span>
+        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">'timestamps'</span><span class="p">):</span>
+            <span class="n">results</span><span class="p">[</span><span class="s1">'timestamps_of_used_observations'</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">timestamps</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">index_keep</span><span class="p">]</span>
 
-        <span class="n">results</span><span class="p">[</span><span class="s1">&#39;weights&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">weight</span><span class="p">[</span><span class="n">index_keep</span><span class="p">]</span>
-        <span class="n">results</span><span class="p">[</span><span class="s1">&#39;n_data_total&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_measurements</span>
+        <span class="n">results</span><span class="p">[</span><span class="s1">'weights'</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">weight</span><span class="p">[</span><span class="n">index_keep</span><span class="p">]</span>
+        <span class="n">results</span><span class="p">[</span><span class="s1">'n_data_total'</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_measurements</span>
 
         <span class="c1"># number of measurements/constraints, i.e. number of equations</span>
-        <span class="n">results</span><span class="p">[</span><span class="s1">&#39;n_measurements&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_measurements</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">compute_n_outliers</span><span class="p">()</span>
+        <span class="n">results</span><span class="p">[</span><span class="s1">'n_measurements'</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_measurements</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">compute_n_outliers</span><span class="p">()</span>
 
-        <span class="n">results</span><span class="p">[</span><span class="s1">&#39;parameter_covariance_matrix_formal_inverse&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">parameter_covariance_matrix_formal_inverse</span>
-        <span class="n">results</span><span class="p">[</span><span class="s1">&#39;parameter_covariance_matrix_formal&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s1">&#39;parameter_covariance_matrix_formal_inverse&#39;</span><span class="p">])</span>
+        <span class="n">results</span><span class="p">[</span><span class="s1">'parameter_covariance_matrix_formal_inverse'</span><span class="p">]</span> <span class="o">=</span> <span class="n">parameter_covariance_matrix_formal_inverse</span>
+        <span class="n">results</span><span class="p">[</span><span class="s1">'parameter_covariance_matrix_formal'</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s1">'parameter_covariance_matrix_formal_inverse'</span><span class="p">])</span>
 
         <span class="c1"># formal uncertainty  of the solution parameters</span>
-        <span class="n">results</span><span class="p">[</span><span class="s1">&#39;parameters_formal_uncertainty&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s1">&#39;parameter_covariance_matrix_formal&#39;</span><span class="p">]))</span>
+        <span class="n">results</span><span class="p">[</span><span class="s1">'parameters_formal_uncertainty'</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s1">'parameter_covariance_matrix_formal'</span><span class="p">]))</span>
 
         <span class="c1"># number free parameters</span>
-        <span class="n">results</span><span class="p">[</span><span class="s1">&#39;n_parameters&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s1">&#39;parameters&#39;</span><span class="p">])</span>
+        <span class="n">results</span><span class="p">[</span><span class="s1">'n_parameters'</span><span class="p">]</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s1">'parameters'</span><span class="p">])</span>
 
-        <span class="n">results</span><span class="p">[</span><span class="s1">&#39;excess_noise&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">excess_source_noise</span>
-        <span class="n">results</span><span class="p">[</span><span class="s1">&#39;n_outliers&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">compute_n_outliers</span><span class="p">()</span>
-        <span class="n">results</span><span class="p">[</span><span class="s1">&#39;significance&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">excess_source_noise_significance</span>
+        <span class="n">results</span><span class="p">[</span><span class="s1">'excess_noise'</span><span class="p">]</span> <span class="o">=</span> <span class="n">excess_source_noise</span>
+        <span class="n">results</span><span class="p">[</span><span class="s1">'n_outliers'</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">compute_n_outliers</span><span class="p">()</span>
+        <span class="n">results</span><span class="p">[</span><span class="s1">'significance'</span><span class="p">]</span> <span class="o">=</span> <span class="n">excess_source_noise_significance</span>
 
         <span class="c1"># check setting of total variance, since this goes into ln likelyhood and BIC</span>
         <span class="c1"># total variance of measurements</span>
-        <span class="c1"># results[&#39;total_variance&#39;] = self.dependent_variable_error[index_keep]**2 + excess_source_noise**2</span>
+        <span class="c1"># results['total_variance'] = self.dependent_variable_error[index_keep]**2 + excess_source_noise**2</span>
         <span class="k">if</span> <span class="n">total_variance</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">results</span><span class="p">[</span><span class="s1">&#39;total_variance&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">observation_variances</span><span class="p">[</span><span class="n">index_keep</span><span class="p">]</span> <span class="o">+</span> <span class="n">excess_source_noise</span><span class="o">**</span><span class="mi">2</span>
+            <span class="n">results</span><span class="p">[</span><span class="s1">'total_variance'</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">observation_variances</span><span class="p">[</span><span class="n">index_keep</span><span class="p">]</span> <span class="o">+</span> <span class="n">excess_source_noise</span><span class="o">**</span><span class="mi">2</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">results</span><span class="p">[</span><span class="s1">&#39;total_variance&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">total_variance</span>
+            <span class="n">results</span><span class="p">[</span><span class="s1">'total_variance'</span><span class="p">]</span> <span class="o">=</span> <span class="n">total_variance</span>
 
-        <span class="c1"># results[&#39;measurement_variance&#39;] = self.dependent_variable_error[index_keep]**2</span>
-        <span class="n">results</span><span class="p">[</span><span class="s1">&#39;measurement_variance&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">observation_variances</span><span class="p">[</span><span class="n">index_keep</span><span class="p">]</span>
+        <span class="c1"># results['measurement_variance'] = self.dependent_variable_error[index_keep]**2</span>
+        <span class="n">results</span><span class="p">[</span><span class="s1">'measurement_variance'</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">observation_variances</span><span class="p">[</span><span class="n">index_keep</span><span class="p">]</span>
 
         <span class="c1"># parameter covariance matrix normalised to yield chi2=1</span>
-        <span class="n">chi2</span> <span class="o">=</span> <span class="n">chi_squared</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s1">&#39;residuals&#39;</span><span class="p">],</span> <span class="n">results</span><span class="p">[</span><span class="s1">&#39;measurement_variance&#39;</span><span class="p">])</span>
-        <span class="n">results</span><span class="p">[</span><span class="s1">&#39;parameter_covariance_matrix_normalised&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">results</span><span class="p">[</span><span class="s1">&#39;parameter_covariance_matrix_formal&#39;</span><span class="p">]</span> <span class="o">*</span> <span class="n">chi2</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_effective_degrees_of_freedom</span>
+        <span class="n">chi2</span> <span class="o">=</span> <span class="n">chi_squared</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s1">'residuals'</span><span class="p">],</span> <span class="n">results</span><span class="p">[</span><span class="s1">'measurement_variance'</span><span class="p">])</span>
+        <span class="n">results</span><span class="p">[</span><span class="s1">'parameter_covariance_matrix_normalised'</span><span class="p">]</span> <span class="o">=</span> <span class="n">results</span><span class="p">[</span><span class="s1">'parameter_covariance_matrix_formal'</span><span class="p">]</span> <span class="o">*</span> <span class="n">chi2</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_effective_degrees_of_freedom</span>
         <span class="c1"># normalised uncertainty of the solution parameters</span>
-        <span class="n">results</span><span class="p">[</span><span class="s1">&#39;parameters_normalised_uncertainty&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s1">&#39;parameter_covariance_matrix_normalised&#39;</span><span class="p">]))</span>
+        <span class="n">results</span><span class="p">[</span><span class="s1">'parameters_normalised_uncertainty'</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s1">'parameter_covariance_matrix_normalised'</span><span class="p">]))</span>
 
-        <span class="n">keys_for_stats</span> <span class="o">=</span> <span class="n">SolutionStatistic</span><span class="o">.</span><span class="n">_required_parameters</span> <span class="o">+</span> <span class="p">[</span><span class="s1">&#39;model&#39;</span><span class="p">,</span> <span class="s1">&#39;solver&#39;</span><span class="p">,</span> <span class="s1">&#39;excess_noise&#39;</span><span class="p">,</span> <span class="s1">&#39;n_outliers&#39;</span><span class="p">]</span>
-        <span class="n">results</span><span class="p">[</span><span class="s1">&#39;solution_statistic&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">SolutionStatistic</span><span class="p">({</span><span class="n">key</span><span class="p">:</span> <span class="n">results</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">keys_for_stats</span><span class="p">})</span>
+        <span class="n">keys_for_stats</span> <span class="o">=</span> <span class="n">SolutionStatistic</span><span class="o">.</span><span class="n">_required_parameters</span> <span class="o">+</span> <span class="p">[</span><span class="s1">'model'</span><span class="p">,</span> <span class="s1">'solver'</span><span class="p">,</span> <span class="s1">'excess_noise'</span><span class="p">,</span> <span class="s1">'n_outliers'</span><span class="p">]</span>
+        <span class="n">results</span><span class="p">[</span><span class="s1">'solution_statistic'</span><span class="p">]</span> <span class="o">=</span> <span class="n">SolutionStatistic</span><span class="p">({</span><span class="n">key</span><span class="p">:</span> <span class="n">results</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">keys_for_stats</span><span class="p">})</span>
 
-        <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">&#39;solve_like_agis result: </span><span class="si">{}</span><span class="s1">/</span><span class="si">{}</span><span class="s1"> measurements are considered outliers&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s1">&#39;n_outliers&#39;</span><span class="p">],</span> <span class="n">results</span><span class="p">[</span><span class="s1">&#39;n_data_total&#39;</span><span class="p">]))</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">'solve_like_agis result: </span><span class="si">{}</span><span class="s1">/</span><span class="si">{}</span><span class="s1"> measurements are considered outliers'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s1">'n_outliers'</span><span class="p">],</span> <span class="n">results</span><span class="p">[</span><span class="s1">'n_data_total'</span><span class="p">]))</span>
 
         <span class="k">return</span> <span class="n">results</span></div>
 
@@ -823,47 +823,47 @@
 <div class="viewcode-block" id="DesignEquation.solve_least_squares">
 <a class="viewcode-back" href="../../gaiasupdate.html#gaiasupdate.solver.DesignEquation.solve_least_squares">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">solve_least_squares</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Solve equations with a standard least-square solver.</span>
+<span class="w">        </span><span class="sd">"""Solve equations with a standard least-square solver.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        dict</span>
 <span class="sd">            Dictionary containing information about the solution.</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># solve the equations</span>
         <span class="n">parameters</span><span class="p">,</span> <span class="n">residuals</span><span class="p">,</span> <span class="n">N</span> <span class="o">=</span> <span class="n">solve_linear_equations</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">design_matrix_coefficients</span><span class="p">,</span>
                                                           <span class="bp">self</span><span class="o">.</span><span class="n">dependent_variable</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">dependent_variable_error</span><span class="p">)</span>
 
         <span class="n">results</span> <span class="o">=</span> <span class="n">OrderedDict</span><span class="p">()</span>
-        <span class="n">results</span><span class="p">[</span><span class="s1">&#39;solver&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;least-squares&#39;</span>
-        <span class="n">results</span><span class="p">[</span><span class="s1">&#39;model&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span>
-        <span class="n">results</span><span class="p">[</span><span class="s1">&#39;parameters&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">parameters</span>
-        <span class="n">results</span><span class="p">[</span><span class="s1">&#39;residuals&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">residuals</span>
-        <span class="n">results</span><span class="p">[</span><span class="s1">&#39;parameter_covariance_matrix_formal_inverse&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">N</span>
-        <span class="n">results</span><span class="p">[</span><span class="s1">&#39;parameter_covariance_matrix_formal&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s1">&#39;parameter_covariance_matrix_formal_inverse&#39;</span><span class="p">])</span>
+        <span class="n">results</span><span class="p">[</span><span class="s1">'solver'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'least-squares'</span>
+        <span class="n">results</span><span class="p">[</span><span class="s1">'model'</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span>
+        <span class="n">results</span><span class="p">[</span><span class="s1">'parameters'</span><span class="p">]</span> <span class="o">=</span> <span class="n">parameters</span>
+        <span class="n">results</span><span class="p">[</span><span class="s1">'residuals'</span><span class="p">]</span> <span class="o">=</span> <span class="n">residuals</span>
+        <span class="n">results</span><span class="p">[</span><span class="s1">'parameter_covariance_matrix_formal_inverse'</span><span class="p">]</span> <span class="o">=</span> <span class="n">N</span>
+        <span class="n">results</span><span class="p">[</span><span class="s1">'parameter_covariance_matrix_formal'</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s1">'parameter_covariance_matrix_formal_inverse'</span><span class="p">])</span>
 
         <span class="c1"># formal uncertainty of the solution parameters</span>
-        <span class="n">results</span><span class="p">[</span><span class="s1">&#39;parameters_formal_uncertainty&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s1">&#39;parameter_covariance_matrix_formal&#39;</span><span class="p">]))</span>
+        <span class="n">results</span><span class="p">[</span><span class="s1">'parameters_formal_uncertainty'</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s1">'parameter_covariance_matrix_formal'</span><span class="p">]))</span>
 
         <span class="c1"># number of measurements/constraints, i.e. number of equations</span>
-        <span class="n">results</span><span class="p">[</span><span class="s1">&#39;n_measurements&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dependent_variable</span><span class="p">)</span>
+        <span class="n">results</span><span class="p">[</span><span class="s1">'n_measurements'</span><span class="p">]</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dependent_variable</span><span class="p">)</span>
 
         <span class="c1"># number of free parameters</span>
-        <span class="n">results</span><span class="p">[</span><span class="s1">&#39;n_parameters&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s1">&#39;parameters&#39;</span><span class="p">])</span>
+        <span class="n">results</span><span class="p">[</span><span class="s1">'n_parameters'</span><span class="p">]</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s1">'parameters'</span><span class="p">])</span>
 
         <span class="c1"># total variance of measurements</span>
-        <span class="n">results</span><span class="p">[</span><span class="s1">&#39;total_variance&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">dependent_variable_error</span> <span class="o">**</span> <span class="mi">2</span>
-        <span class="n">results</span><span class="p">[</span><span class="s1">&#39;measurement_variance&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">results</span><span class="p">[</span><span class="s1">&#39;total_variance&#39;</span><span class="p">]</span>
+        <span class="n">results</span><span class="p">[</span><span class="s1">'total_variance'</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">dependent_variable_error</span> <span class="o">**</span> <span class="mi">2</span>
+        <span class="n">results</span><span class="p">[</span><span class="s1">'measurement_variance'</span><span class="p">]</span> <span class="o">=</span> <span class="n">results</span><span class="p">[</span><span class="s1">'total_variance'</span><span class="p">]</span>
 
         <span class="c1"># parameter covariance matrix normalised to yield chi2=1</span>
-        <span class="n">chi2</span> <span class="o">=</span> <span class="n">chi_squared</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s1">&#39;residuals&#39;</span><span class="p">],</span> <span class="n">results</span><span class="p">[</span><span class="s1">&#39;measurement_variance&#39;</span><span class="p">])</span>
-        <span class="n">results</span><span class="p">[</span><span class="s1">&#39;parameter_covariance_matrix_normalised&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">results</span><span class="p">[</span><span class="s1">&#39;parameter_covariance_matrix_formal&#39;</span><span class="p">]</span> <span class="o">*</span> <span class="n">chi2</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_effective_degrees_of_freedom</span>
+        <span class="n">chi2</span> <span class="o">=</span> <span class="n">chi_squared</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s1">'residuals'</span><span class="p">],</span> <span class="n">results</span><span class="p">[</span><span class="s1">'measurement_variance'</span><span class="p">])</span>
+        <span class="n">results</span><span class="p">[</span><span class="s1">'parameter_covariance_matrix_normalised'</span><span class="p">]</span> <span class="o">=</span> <span class="n">results</span><span class="p">[</span><span class="s1">'parameter_covariance_matrix_formal'</span><span class="p">]</span> <span class="o">*</span> <span class="n">chi2</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_effective_degrees_of_freedom</span>
         <span class="c1"># normalised uncertainty of the solution parameters</span>
-        <span class="n">results</span><span class="p">[</span><span class="s1">&#39;parameters_normalised_uncertainty&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s1">&#39;parameter_covariance_matrix_normalised&#39;</span><span class="p">]))</span>
+        <span class="n">results</span><span class="p">[</span><span class="s1">'parameters_normalised_uncertainty'</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s1">'parameter_covariance_matrix_normalised'</span><span class="p">]))</span>
 
-        <span class="n">keys_for_stats</span> <span class="o">=</span> <span class="n">SolutionStatistic</span><span class="o">.</span><span class="n">_required_parameters</span> <span class="o">+</span> <span class="p">[</span><span class="s1">&#39;model&#39;</span><span class="p">,</span> <span class="s1">&#39;solver&#39;</span><span class="p">]</span>
-        <span class="n">results</span><span class="p">[</span><span class="s1">&#39;solution_statistic&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">SolutionStatistic</span><span class="p">({</span><span class="n">key</span><span class="p">:</span> <span class="n">results</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">keys_for_stats</span><span class="p">})</span>
+        <span class="n">keys_for_stats</span> <span class="o">=</span> <span class="n">SolutionStatistic</span><span class="o">.</span><span class="n">_required_parameters</span> <span class="o">+</span> <span class="p">[</span><span class="s1">'model'</span><span class="p">,</span> <span class="s1">'solver'</span><span class="p">]</span>
+        <span class="n">results</span><span class="p">[</span><span class="s1">'solution_statistic'</span><span class="p">]</span> <span class="o">=</span> <span class="n">SolutionStatistic</span><span class="p">({</span><span class="n">key</span><span class="p">:</span> <span class="n">results</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">keys_for_stats</span><span class="p">})</span>
 
         <span class="k">return</span> <span class="n">results</span></div>
 
@@ -871,7 +871,7 @@
 <div class="viewcode-block" id="DesignEquation.construct_full_normals">
 <a class="viewcode-back" href="../../gaiasupdate.html#gaiasupdate.solver.DesignEquation.construct_full_normals">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">construct_full_normals</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">total_variance</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Replicate Java method constructFullNormals.</span>
+<span class="w">        </span><span class="sd">"""Replicate Java method constructFullNormals.</span>
 
 <span class="sd">        Note</span>
 <span class="sd">        ----</span>
@@ -889,22 +889,22 @@
 <span class="sd">        narray</span>
 <span class="sd">            rhs, right-hand side of the normal equations.</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">weights</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">weight</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">weight_prior</span>
 
-        <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;construct_full_normals: </span><span class="se">\t</span><span class="s2"> self.excess_source_variance = </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">excess_source_variance</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">"construct_full_normals: </span><span class="se">\t</span><span class="s2"> self.excess_source_variance = </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">excess_source_variance</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">total_variance</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">total_variance</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">observation_variances</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">excess_source_variance</span>
 
         <span class="n">weight_parameters</span> <span class="o">=</span> <span class="n">weights</span> <span class="o">/</span> <span class="n">total_variance</span>  <span class="c1"># obsWeight in BasicSourceUpdateCalculator</span>
-        <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;construct_full_normals: </span><span class="se">\t</span><span class="s1"> weight_parameters (obsWeight) = </span><span class="si">{</span><span class="n">weight_parameters</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">4</span><span class="p">]</span><span class="si">}</span><span class="s1">...&#39;</span><span class="p">)</span>
-        <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;construct_full_normals: </span><span class="se">\t</span><span class="s1"> design_matrix_coefficients = </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">design_matrix_coefficients</span><span class="si">}</span><span class="s1">...&#39;</span><span class="p">)</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s1">'construct_full_normals: </span><span class="se">\t</span><span class="s1"> weight_parameters (obsWeight) = </span><span class="si">{</span><span class="n">weight_parameters</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">4</span><span class="p">]</span><span class="si">}</span><span class="s1">...'</span><span class="p">)</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s1">'construct_full_normals: </span><span class="se">\t</span><span class="s1"> design_matrix_coefficients = </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">design_matrix_coefficients</span><span class="si">}</span><span class="s1">...'</span><span class="p">)</span>
 
         <span class="n">WD</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">weight_parameters</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">design_matrix_coefficients</span>  <span class="c1"># == Math.sqrt(obsWeight) * obs.partialDerivatives</span>
         <span class="n">wh</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">weight_parameters</span><span class="p">)</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">dependent_variable</span>  <span class="c1"># == Math.sqrt(obsWeight) * obs.prefitResidual</span>
 
-        <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;construct_full_normals: </span><span class="se">\t</span><span class="s1"> Math.sqrt(obsWeight) * obs.partialDerivatives=(normalsLhs)=(WD)=</span><span class="si">{</span><span class="n">WD</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">4</span><span class="p">]</span><span class="si">}</span><span class="s1">...&#39;</span><span class="p">)</span>
-        <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;construct_full_normals: </span><span class="se">\t</span><span class="s1"> Math.sqrt(obsWeight) * obs.prefitResidual=(wh)=</span><span class="si">{</span><span class="n">wh</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">4</span><span class="p">]</span><span class="si">}</span><span class="s1">...&#39;</span><span class="p">)</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s1">'construct_full_normals: </span><span class="se">\t</span><span class="s1"> Math.sqrt(obsWeight) * obs.partialDerivatives=(normalsLhs)=(WD)=</span><span class="si">{</span><span class="n">WD</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">4</span><span class="p">]</span><span class="si">}</span><span class="s1">...'</span><span class="p">)</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s1">'construct_full_normals: </span><span class="se">\t</span><span class="s1"> Math.sqrt(obsWeight) * obs.prefitResidual=(wh)=</span><span class="si">{</span><span class="n">wh</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">4</span><span class="p">]</span><span class="si">}</span><span class="s1">...'</span><span class="p">)</span>
 
         <span class="n">rhs</span> <span class="o">=</span> <span class="n">WD</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">wh</span>  <span class="c1"># right-hand side of the normal equations</span>
 
@@ -919,9 +919,9 @@
                 <span class="k">if</span> <span class="n">prior</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                     <span class="n">parameter_covariance_matrix_formal_inverse</span><span class="p">[</span><span class="n">diagonal_indices</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="n">ii</span><span class="p">],</span> <span class="n">diagonal_indices</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="n">ii</span><span class="p">]]</span> <span class="o">+=</span> <span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">prior</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
 
-        <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;construct_full_normals: </span><span class="se">\t</span><span class="s1"> parameter_covariance_matrix_formal_inverse (normalsFull) = </span><span class="se">\</span>
-<span class="s1">        </span><span class="si">{</span><span class="n">parameter_covariance_matrix_formal_inverse</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
-        <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;construct_full_normals: </span><span class="se">\t</span><span class="s1"> rhs (rhs)=</span><span class="si">{</span><span class="n">rhs</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s1">'construct_full_normals: </span><span class="se">\t</span><span class="s1"> parameter_covariance_matrix_formal_inverse (normalsFull) = </span><span class="se">\</span>
+<span class="s1">        </span><span class="si">{</span><span class="n">parameter_covariance_matrix_formal_inverse</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s1">'construct_full_normals: </span><span class="se">\t</span><span class="s1"> rhs (rhs)=</span><span class="si">{</span><span class="n">rhs</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
 
         <span class="k">return</span> <span class="n">parameter_covariance_matrix_formal_inverse</span><span class="p">,</span> <span class="n">rhs</span></div>
 
@@ -929,11 +929,11 @@
 <div class="viewcode-block" id="DesignEquation.get_weighted_ssr_and_derivative">
 <a class="viewcode-back" href="../../gaiasupdate.html#gaiasupdate.solver.DesignEquation.get_weighted_ssr_and_derivative">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_weighted_ssr_and_derivative</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>  <span class="c1"># , excess_source_variance=0):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return weighted sum of squared residuals and its derivative.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Return weighted sum of squared residuals and its derivative."""</span>
         <span class="n">normals_full</span><span class="p">,</span> <span class="n">rhs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">construct_full_normals</span><span class="p">()</span>
         <span class="n">parameters</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">normals_full</span><span class="p">,</span> <span class="n">rhs</span><span class="p">)</span>
         <span class="n">residuals</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">dependent_variable</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">design_matrix_coefficients</span> <span class="o">@</span> <span class="n">parameters</span>
-        <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;get_weighted_ssr_and_derivative PostfitResiduals = </span><span class="si">{</span><span class="n">residuals</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">4</span><span class="p">]</span><span class="si">}</span><span class="s2">...&quot;</span><span class="p">)</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">"get_weighted_ssr_and_derivative PostfitResiduals = </span><span class="si">{</span><span class="n">residuals</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">4</span><span class="p">]</span><span class="si">}</span><span class="s2">..."</span><span class="p">)</span>
 
         <span class="n">ssr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">residuals</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">weight</span> <span class="o">*</span> <span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">observation_variances</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">excess_source_variance</span><span class="p">))</span>
         <span class="n">ssr_derivative</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">residuals</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">weight</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">observation_variances</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">excess_source_variance</span><span class="p">))</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
@@ -943,7 +943,7 @@
 <div class="viewcode-block" id="DesignEquation.get_improved_estimate_of_excess_source_variance">
 <a class="viewcode-back" href="../../gaiasupdate.html#gaiasupdate.solver.DesignEquation.get_improved_estimate_of_excess_source_variance">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_improved_estimate_of_excess_source_variance</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dof</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return an improved estimate of the excess source noise.</span>
+<span class="w">        </span><span class="sd">"""Return an improved estimate of the excess source noise.</span>
 
 <span class="sd">        Note</span>
 <span class="sd">        ----</span>
@@ -962,10 +962,10 @@
 <span class="sd">        float</span>
 <span class="sd">            Applied change in excess source variance.</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">s</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_weighted_ssr_and_derivative</span><span class="p">()</span>
-        <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;get_improved_estimate_of_excess_source_variance  self.get_weighted_ssr_and_derivative() </span><span class="se">\</span>
-<span class="s2">        = </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">get_weighted_ssr_and_derivative</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">"get_improved_estimate_of_excess_source_variance  self.get_weighted_ssr_and_derivative() </span><span class="se">\</span>
+<span class="s2">        = </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">get_weighted_ssr_and_derivative</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="n">deltaVar</span> <span class="o">=</span> <span class="o">-</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">/</span> <span class="n">s</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="o">*</span> <span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">/</span> <span class="n">dof</span> <span class="o">-</span> <span class="mf">1.0</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">excess_source_variance</span> <span class="o">+</span> <span class="n">deltaVar</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">]))</span></div>
 
@@ -973,7 +973,7 @@
 <div class="viewcode-block" id="DesignEquation.calculate_excess_source_noise">
 <a class="viewcode-back" href="../../gaiasupdate.html#gaiasupdate.solver.DesignEquation.calculate_excess_source_noise">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate_excess_source_noise</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Compute and return excess source noise.</span>
+<span class="w">        </span><span class="sd">"""Compute and return excess source noise.</span>
 
 <span class="sd">        Note</span>
 <span class="sd">        ----</span>
@@ -990,7 +990,7 @@
 <span class="sd">        float</span>
 <span class="sd">            The source excess noise significance.</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">excess_source_variance</span> <span class="o">=</span> <span class="mi">0</span>
         <span class="n">excess_source_noise_significance</span> <span class="o">=</span> <span class="mf">0.</span>
 
@@ -998,24 +998,24 @@
         <span class="n">sMin0</span> <span class="o">=</span> <span class="n">ssr</span>
 
         <span class="n">dof</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_effective_degrees_of_freedom</span>
-        <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;calculate_excess_source_noise: dof = </span><span class="si">{</span><span class="n">dof</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">"calculate_excess_source_noise: dof = </span><span class="si">{</span><span class="n">dof</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="n">iter_excess</span> <span class="o">=</span> <span class="mi">0</span>
         <span class="k">if</span> <span class="p">(</span><span class="n">sMin0</span> <span class="o">&gt;</span> <span class="n">dof</span><span class="p">):</span>
             <span class="n">excess_source_variance_old</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">excess_source_variance</span>
             <span class="n">excess_source_variance_improved</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_improved_estimate_of_excess_source_variance</span><span class="p">(</span><span class="n">dof</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">excess_source_variance</span> <span class="o">=</span> <span class="n">excess_source_variance_improved</span>
             <span class="n">excess_source_variance_delta</span> <span class="o">=</span> <span class="n">excess_source_variance_improved</span> <span class="o">-</span> <span class="n">excess_source_variance_old</span>
-            <span class="k">while</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">excess_source_variance_delta</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">AGIS_SOLVER_OPTIONS</span><span class="p">[</span><span class="s1">&#39;tolEsvExcess&#39;</span><span class="p">]</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">excess_source_variance</span><span class="p">)</span> \
-                    <span class="ow">and</span> <span class="p">(</span><span class="n">iter_excess</span> <span class="o">&lt;</span> <span class="n">AGIS_SOLVER_OPTIONS</span><span class="p">[</span><span class="s1">&#39;maxIterExcess&#39;</span><span class="p">]):</span>
-                <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;calculate_excess_source_noise: Excess noise iteration </span><span class="si">{</span><span class="n">iter_excess</span><span class="si">}</span><span class="s2">: </span><span class="se">\</span>
-<span class="s2">                excess_source_variance = </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">excess_source_variance</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="k">while</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">excess_source_variance_delta</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">AGIS_SOLVER_OPTIONS</span><span class="p">[</span><span class="s1">'tolEsvExcess'</span><span class="p">]</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">excess_source_variance</span><span class="p">)</span> \
+                    <span class="ow">and</span> <span class="p">(</span><span class="n">iter_excess</span> <span class="o">&lt;</span> <span class="n">AGIS_SOLVER_OPTIONS</span><span class="p">[</span><span class="s1">'maxIterExcess'</span><span class="p">]):</span>
+                <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">"calculate_excess_source_noise: Excess noise iteration </span><span class="si">{</span><span class="n">iter_excess</span><span class="si">}</span><span class="s2">: </span><span class="se">\</span>
+<span class="s2">                excess_source_variance = </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">excess_source_variance</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
                 <span class="n">iter_excess</span> <span class="o">+=</span> <span class="mi">1</span>
                 <span class="n">excess_source_variance_old</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">excess_source_variance</span>
                 <span class="n">excess_source_variance_improved</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_improved_estimate_of_excess_source_variance</span><span class="p">(</span><span class="n">dof</span><span class="p">)</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">excess_source_variance</span> <span class="o">=</span> <span class="n">excess_source_variance_improved</span>
                 <span class="n">excess_source_variance_delta</span> <span class="o">=</span> <span class="n">excess_source_variance_improved</span> <span class="o">-</span> <span class="n">excess_source_variance_old</span>
-                <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;calculate_excess_source_noise: Excess noise iteration </span><span class="si">{</span><span class="n">iter_excess</span><span class="si">}</span><span class="s2">: </span><span class="se">\</span>
-<span class="s2">                excess_source_variance = </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">excess_source_variance</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">"calculate_excess_source_noise: Excess noise iteration </span><span class="si">{</span><span class="n">iter_excess</span><span class="si">}</span><span class="s2">: </span><span class="se">\</span>
+<span class="s2">                excess_source_variance = </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">excess_source_variance</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
             <span class="c1"># // Eq.(10)</span>
             <span class="n">excess_source_noise_significance</span> <span class="o">=</span> <span class="p">(</span><span class="n">sMin0</span> <span class="o">-</span> <span class="n">dof</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">dof</span><span class="p">)</span>
@@ -1026,24 +1026,24 @@
 <div class="viewcode-block" id="DesignEquation.get_downweights">
 <a class="viewcode-back" href="../../gaiasupdate.html#gaiasupdate.solver.DesignEquation.get_downweights">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_downweights</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">multiply_by_prior</span><span class="p">:</span> <span class="nb">bool</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return array of the currently defined downweights.</span>
+<span class="w">        </span><span class="sd">"""Return array of the currently defined downweights.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        ndarray</span>
 <span class="sd">            Array of downweights.</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">downweights</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">weight</span>
         <span class="k">if</span> <span class="n">multiply_by_prior</span><span class="p">:</span>
-            <span class="n">downweights</span> <span class="o">*=</span> <span class="bp">self</span><span class="o">.</span><span class="n">weight_prior</span>
+            <span class="n">downweights</span> <span class="o">=</span> <span class="n">downweights</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">weight_prior</span>
         <span class="k">return</span> <span class="n">downweights</span></div>
 
 
 <div class="viewcode-block" id="DesignEquation.calculate_downweights">
 <a class="viewcode-back" href="../../gaiasupdate.html#gaiasupdate.solver.DesignEquation.calculate_downweights">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate_downweights</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">residuals</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return downweights for a given array of residuals.</span>
+<span class="w">        </span><span class="sd">"""Return downweights for a given array of residuals.</span>
 
 <span class="sd">        Note</span>
 <span class="sd">        ----</span>
@@ -1061,11 +1061,11 @@
 <span class="sd">        ndarray</span>
 <span class="sd">            Array of downweights.</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">downweights</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_downweights</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
         <span class="n">total_variance</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">observation_variances</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">excess_source_variance</span>
         <span class="n">normalised_residuals</span> <span class="o">=</span> <span class="n">residuals</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">total_variance</span><span class="p">)</span>
-        <span class="n">downweights_new</span> <span class="o">=</span> <span class="n">AGIS_SOLVER_OPTIONS</span><span class="p">[</span><span class="s1">&#39;downweighter&#39;</span><span class="p">](</span><span class="n">normalised_residuals</span><span class="p">,</span> <span class="n">AGIS_SOLVER_OPTIONS</span><span class="p">[</span><span class="s1">&#39;dfWeight&#39;</span><span class="p">])</span>
+        <span class="n">downweights_new</span> <span class="o">=</span> <span class="n">AGIS_SOLVER_OPTIONS</span><span class="p">[</span><span class="s1">'downweighter'</span><span class="p">](</span><span class="n">normalised_residuals</span><span class="p">,</span> <span class="n">AGIS_SOLVER_OPTIONS</span><span class="p">[</span><span class="s1">'dfWeight'</span><span class="p">])</span>
 
         <span class="c1"># Only update the downweights if they are being used</span>
         <span class="n">index_used</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">weight_prior</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
@@ -1079,7 +1079,7 @@
 <div class="viewcode-block" id="agis_weight_function">
 <a class="viewcode-back" href="../../gaiasupdate.html#gaiasupdate.solver.agis_weight_function">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">agis_weight_function</span><span class="p">(</span><span class="n">z</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Evaluate AGIS weight function as defined in Eq. 66 of Lindegren et al. 2012.</span>
+<span class="w">    </span><span class="sd">"""Evaluate AGIS weight function as defined in Eq. 66 of Lindegren et al. 2012.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -1091,7 +1091,7 @@
 <span class="sd">    ndarray</span>
 <span class="sd">        An array on weights</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">z</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">piecewise</span><span class="p">(</span><span class="n">x</span><span class="p">,</span>
                         <span class="p">[</span><span class="n">x</span> <span class="o">&lt;=</span> <span class="mi">2</span><span class="p">,</span> <span class="p">(</span><span class="mi">2</span> <span class="o">&lt;</span> <span class="n">x</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">x</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">),</span> <span class="n">x</span> <span class="o">&gt;=</span> <span class="mi">3</span><span class="p">],</span>
@@ -1103,7 +1103,7 @@
 <div class="viewcode-block" id="agis_weights">
 <a class="viewcode-back" href="../../gaiasupdate.html#gaiasupdate.solver.agis_weights">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">agis_weights</span><span class="p">(</span><span class="n">residuals</span><span class="p">,</span> <span class="n">uncertainties</span><span class="p">,</span> <span class="n">excess_noise</span><span class="p">,</span> <span class="n">weight_threshold</span><span class="o">=</span><span class="mf">0.2</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return the residual down weight factors and identify outliers.</span>
+<span class="w">    </span><span class="sd">"""Return the residual down weight factors and identify outliers.</span>
 
 <span class="sd">    Note</span>
 <span class="sd">    ----</span>
@@ -1137,10 +1137,10 @@
 <span class="sd">    ndarray</span>
 <span class="sd">        Array of the good indices.</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">uncertainties</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">+</span> <span class="n">excess_noise</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">):</span>
-        <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;excess_noise=</span><span class="si">{</span><span class="n">excess_noise</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
-        <span class="n">logging</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s1">&#39;agis_weights was given uncertainties with at least one zero entry.&#39;</span><span class="p">)</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s1">'excess_noise=</span><span class="si">{</span><span class="n">excess_noise</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s1">'agis_weights was given uncertainties with at least one zero entry.'</span><span class="p">)</span>
 
     <span class="n">argument</span> <span class="o">=</span> <span class="n">residuals</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">uncertainties</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">+</span> <span class="n">excess_noise</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>  <span class="c1"># normalizedResidual in calculateDownweights</span>
 

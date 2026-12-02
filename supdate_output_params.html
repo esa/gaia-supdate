@@ -6,14 +6,14 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Output parameters &mdash; gaiasupdate 0.1.2 documentation</title>
+  <title>Output parameters &mdash; gaiasupdate 1.1.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=e5353d3f"></script>
+      <script src="_static/documentation_options.js?v=b3e8092d"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
@@ -88,8 +88,9 @@
 </a>
 <section id="output-parameters">
 <h1>Output parameters<a class="headerlink" href="#output-parameters" title="Link to this heading"></a></h1>
-<p>This is a descriptive summary of the output parameters of <cite>supdate</cite> method.</p>
-<p>When <cite>supdate</cite> is executed without the arguments <em>model</em> and <em>compute_excess_noise</em>, the default behaviour computes the astrometric parameters as in DR4, which uses Heaviside’s weights and is not recomputing the excess source noise of the observations.</p>
+<p>This section provides a descriptive summary of the output parameters of the <strong>supdate method</strong>. The output parameters of the <em>supdate</em> method are described below.</p>
+<p>When <em>supdate</em> is executed without the arguments model and compute_excess_noise, the default behaviour is to compute the astrometric parameters as in DR4, using Heaviside weights and without recomputing the excess source noise of the observations.</p>
+<p>The output description of the <strong>perspective_acceleration</strong> method is the same as for the <em>supdate method</em>, except that the sixth element of the astrometric parameters array is radial proper motion instead of pseudocolour.</p>
 <div class="line-block">
 <div class="line"><strong>model</strong></div>
 <div class="line">Model used to compute the astrometric solution.</div>

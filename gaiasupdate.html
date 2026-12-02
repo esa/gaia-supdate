@@ -6,14 +6,14 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>gaiasupdate.constants module &mdash; gaiasupdate 0.1.2 documentation</title>
+  <title>gaiasupdate.constants module &mdash; gaiasupdate 1.1.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=e5353d3f"></script>
+      <script src="_static/documentation_options.js?v=b3e8092d"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
@@ -140,23 +140,6 @@
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gaiasupdate.epoch_astrometry.</span></span><span class="sig-name descname"><span class="pre">GaiaCentroidDataFrame</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pandas_obj</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/gaiasupdate/epoch_astrometry.html#GaiaCentroidDataFrame"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gaiasupdate.epoch_astrometry.GaiaCentroidDataFrame" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Extension for Gaia epoch astrometry data from centroids.</p>
-<dl class="py method">
-<dt class="sig sig-object py" id="gaiasupdate.epoch_astrometry.GaiaCentroidDataFrame.check_if_is_exploded">
-<span class="sig-name descname"><span class="pre">check_if_is_exploded</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">epoch_data</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/gaiasupdate/epoch_astrometry.html#GaiaCentroidDataFrame.check_if_is_exploded"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gaiasupdate.epoch_astrometry.GaiaCentroidDataFrame.check_if_is_exploded" title="Link to this definition"></a></dt>
-<dd><p>Check whether the dataframe is already exploded.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>input</strong> (<em>pandas dataframe</em>) – Dataframe to check whether it is exploded.</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>True or False if the dataframe is exploded or not.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Boolean</p>
-</dd>
-</dl>
-</dd></dl>
-
 <dl class="py method">
 <dt class="sig sig-object py" id="gaiasupdate.epoch_astrometry.GaiaCentroidDataFrame.explode_ccdlevel_columns">
 <span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">explode_ccdlevel_columns</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df_input</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/gaiasupdate/epoch_astrometry.html#GaiaCentroidDataFrame.explode_ccdlevel_columns"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gaiasupdate.epoch_astrometry.GaiaCentroidDataFrame.explode_ccdlevel_columns" title="Link to this definition"></a></dt>
@@ -355,6 +338,23 @@
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gaiasupdate.epoch_astrometry.</span></span><span class="sig-name descname"><span class="pre">GaiaEpochAstrometry</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">epoch_data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">DataFrame</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">source_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">explode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_exploded</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/gaiasupdate/epoch_astrometry.html#GaiaEpochAstrometry"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gaiasupdate.epoch_astrometry.GaiaEpochAstrometry" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Class for Gaia Epoch Astrometric Data.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="gaiasupdate.epoch_astrometry.GaiaEpochAstrometry.check_if_is_exploded">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">check_if_is_exploded</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">epoch_data</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/gaiasupdate/epoch_astrometry.html#GaiaEpochAstrometry.check_if_is_exploded"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gaiasupdate.epoch_astrometry.GaiaEpochAstrometry.check_if_is_exploded" title="Link to this definition"></a></dt>
+<dd><p>Check whether the dataframe is already exploded.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>input</strong> (<em>pandas dataframe</em>) – Dataframe to check whether it is exploded.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>True or False if the dataframe is exploded or not.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Boolean</p>
+</dd>
+</dl>
+</dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="gaiasupdate.epoch_astrometry.GaiaEpochAstrometry.from_dataframe">
 <span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_dataframe</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/gaiasupdate/epoch_astrometry.html#GaiaEpochAstrometry.from_dataframe"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gaiasupdate.epoch_astrometry.GaiaEpochAstrometry.from_dataframe" title="Link to this definition"></a></dt>
@@ -583,7 +583,7 @@
 <p>Class for Gaia Epoch Astrometric Data in the Gaia Archive format corresponding to an individual source.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="gaiasupdate.epoch_astrometry.GaiaSourceEpochAstrometryArchive.from_gacs_datalink">
-<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_gacs_datalink</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'votable'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gaia_data_server</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'https://gea.esac.esa.int/'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">credentials_file</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_release</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Gaia</span> <span class="pre">DR4_INT4'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_structure</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'RAW'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">retrieval_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'EPOCH_ASTROMETRY'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/gaiasupdate/epoch_astrometry.html#GaiaSourceEpochAstrometryArchive.from_gacs_datalink"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gaiasupdate.epoch_astrometry.GaiaSourceEpochAstrometryArchive.from_gacs_datalink" title="Link to this definition"></a></dt>
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_gacs_datalink</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'votable'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gaia_data_server</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'https://gea.esac.esa.int/'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">credentials_file</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_release</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Gaia</span> <span class="pre">DR4'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_structure</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'DATAMODEL_GAIA'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">retrieval_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'EPOCH_ASTROMETRY'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/gaiasupdate/epoch_astrometry.html#GaiaSourceEpochAstrometryArchive.from_gacs_datalink"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gaiasupdate.epoch_astrometry.GaiaSourceEpochAstrometryArchive.from_gacs_datalink" title="Link to this definition"></a></dt>
 <dd><p>Query Gaia Archive to retrive EpochAstrometry data of a specific object.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
