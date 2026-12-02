@@ -100,3 +100,40 @@ def test_compute_source_parameters():
     logging.info(f"uncertenties_dr4  = {results_dr4['parameters_formal_uncertainty']}")
     assert_allclose(results['parameters_formal_uncertainty'],
                     results_dr4['parameters_formal_uncertainty'], rtol=1e-7)
+
+
+def test_cu9_supdate_vosync():
+    """Test supdate for model 6p_constrained_colour using data in CU9 format."""
+    sourceid = 1
+
+    epoch_astro_file = os.path.join(TEST_DATA_ROOT, 'vosync', f'{sourceid}_epoch_astrometry.parquet')
+    epoch_astro_df = pd.read_parquet(epoch_astro_file)
+
+    agis_result_file = os.path.join(TEST_DATA_ROOT, 'vosync', f'{sourceid}_agis_source_update_results.parquet')
+    agis_result_df = pd.read_parquet(agis_result_file)
+
+    linear_model_parameters = ['alpha', 'delta', 'varpi', 'muAlphaStar', 'muDelta', 'pseudoColor']
+    linear_model_error_parameters = ['alphaStar', 'delta', 'varpi', 'muAlphaStar', 'muDelta', 'pseudoColor']
+    agis_ppm_keys = [f'{s}' for s in linear_model_parameters]
+    agis_ppm_error_keys = [f'{s}Error' for s in linear_model_error_parameters]
+
+    results = GaiaEpochAstrometryCu9.supdate(epoch_astro_df, sourceid)
+
+    logging.info(results['solution_statistic'])
+    logging.info(f"AGIS chi2   = {agis_result_df.loc[0, 'chi2']}")
+
+    expected_results = agis_result_df.loc[0, agis_ppm_keys].values.astype(float)
+    expected_uncertainties = agis_result_df.loc[0, agis_ppm_error_keys].values.astype(float)
+
+    actual_results = results['parameters']
+    actual_uncertainties = results['parameters_formal_uncertainty']
+
+    np.set_printoptions(precision=15, suppress=True)
+    logging.info(f"expected_results = {expected_results[2:]}")
+    logging.info(f"actual_results   = {actual_results[2:]}")
+    assert_allclose(expected_results[2:], actual_results[2:], rtol=3e-4)
+
+    logging.info(f"expected_uncertainties = {expected_uncertainties}")
+    logging.info(f"actual_uncertainties   = {actual_uncertainties}")
+    assert_allclose(expected_uncertainties, actual_uncertainties, rtol=1e-4)
+    assert agis_result_df.loc[0, 'nObs'][0] == results['n_measurements']

@@ -40,7 +40,7 @@ try:
     with open(toml_path, mode="rb") as fp:
         toml_config = tomllib.load(fp)
         # Re-setting some variables since there are problems getting them
-        project = toml_config.get("project", {}).get("name", "My Project")
+        project = toml_config.get("project", {}).get("name", "gaiasupdate")
         html_theme_options = {}
         theme_options_from_toml = toml_config.get("tool", {}).get("sphinx", {}).get("html_theme_options", {})
         html_theme_options.update(theme_options_from_toml)

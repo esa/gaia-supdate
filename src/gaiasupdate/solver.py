@@ -881,7 +881,7 @@ class DesignEquation:
         """
         downweights = self.weight
         if multiply_by_prior:
-            downweights *= self.weight_prior
+            downweights = downweights * self.weight_prior
         return downweights
 
     def calculate_downweights(self, residuals):

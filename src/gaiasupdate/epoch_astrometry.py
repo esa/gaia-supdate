@@ -7,7 +7,7 @@
 
 """Module to facilitate the handling of Gaia Epoch Astrometry."""
 
-__author__ = "Johannes Sahlmann"
+__author__ = "Johannes Sahlmann, Arancha Delgado"
 
 import copy
 from collections import OrderedDict
@@ -18,6 +18,7 @@ from astroquery.gaia import GaiaClass, Gaia
 import pandas as pd
 import numpy as np
 from pandas.api.types import is_list_like
+import ast
 
 from .constants import TCB_REFERENCE_EPOCH, DR4_REFERENCE_EPOCH
 from .solver import DesignEquation
@@ -92,66 +93,36 @@ class GaiaCentroidDataFrame:
             Dataframe with rows exploded to hold one device data per row.
 
         """
-        df = df_input
+        df = df_input.copy()
         # to remove column 'centroid_pos_ac' or any column with all rows set to NaN
-        df.dropna(axis='columns', how='all', inplace=True)
-        # identify columns that hold arrays
-        array_colums = [c for c, d in df.dtypes.items() if d == 'object']
+        df = df.dropna(axis='columns', how='all')
 
-        problematic_columns = ['filename', 'blended', 'multipeak']
-        for col in problematic_columns:
-            if col in array_colums:
-                logging.warning(f"Dataframe contains column '{col}', which can cause problems \
-                when exploding the array columns. Removing it.")
-                # column 'multipeak' is in fact a Boolean
-                if col == 'multipeak':
-                    df[col] = df[col].astype(bool)
-                else:
-                    df = df.drop(columns=[col])
-                array_colums.remove(col)
+        problematic_columns = ['multipeak', 'filename', 'blended']
+        for col in set(problematic_columns).intersection(list(df.columns)):
+            logging.warning(f"Dataframe contains column '{col}' which can cause problems when exploding the array columns")
+            if col == 'multipeak':
+                logging.warning(f"Converting {col} to boolean")
+                df[col] = df[col].astype(bool)
+            elif col in problematic_columns:
+                logging.warning(f"Deleting column {col}")
+                df = df.drop(columns=[col], errors='ignore')
 
         # add component index (0 = SM1/SM2, 1=AF1, 2=AF2, etc.) and get time column to check whether the data is SIF
         column_to_test_size = [k for k, v in df.items() if all(x in k.lower() for x in ['time', 'tcb'])][0]
 
+        # identify columns that hold arrays
         if type(df.iloc[0][column_to_test_size]) is str:
-            for col in array_colums:
-                df[col] = df[col].apply(lambda x: list(eval(x)))
+            for col in df.select_dtypes(include=['object', 'string']):
+                df[col] = df[col].str.replace('(', '[', regex=False).str.replace(')', ']', regex=False)
+                df[col] = df[col].apply(lambda x: np.array(eval(x)))
 
         component_index_len = len(df.iloc[0][column_to_test_size])
-        df.loc[:, 'component_index'] = np.tile(np.arange(component_index_len), (len(df), 1)).tolist()
 
         logging.debug("Exploding the dataframe's CCD-level columns.")
-        df_exploded = df.explode(array_colums + ['component_index']).reset_index(drop=True)
+        array_columns = [c for c, d in df.dtypes.items() if d in ['str', 'object']]
+        df.loc[:, 'component_index'] = np.tile(np.arange(component_index_len), (len(df), 1)).tolist()
+        df_exploded = df.explode(array_columns + ['component_index']).reset_index(drop=True)
         return df_exploded
-
-    def check_if_is_exploded(self, epoch_data):
-        """Check whether the dataframe is already exploded.
-
-        Parameters
-        ----------
-        input: pandas dataframe
-            Dataframe to check whether it is exploded.
-
-        Returns
-        -------
-        Boolean
-            True or False if the dataframe is exploded or not.
-
-        """
-        check_if_list_like = is_list_like(epoch_data[self._time_column].iloc[0])
-
-        if check_if_list_like:
-            check_if_is_exploded = len(epoch_data[self._time_column].iloc[0])
-            if check_if_is_exploded > 0:
-                is_exploded = False
-            else:
-                is_exploded = True
-        else:
-            if isinstance(epoch_data[self._time_column].iloc[0], str):
-                is_exploded = False
-            else:
-                is_exploded = True
-        return is_exploded
 
     def filter_on_used_by_agis(self, scan_direction='al'):
         """Filter out rows containing observations not used by AGIS.
@@ -314,8 +285,8 @@ class GaiaCentroidDataFrame:
             Sort dataframe by 'column_name' in ascending order.
 
         """
-        self._obj.sort_values(column_name, inplace=True)
-        self._obj.reset_index(inplace=True, drop=True)
+        self._obj = self._obj.sort_values(column_name)
+        self._obj = self._obj.reset_index(drop=True)
 
     def get_design_equation_parameters(self, model='6p_constrained_colour', scan_direction='Al') -> OrderedDict:
         """Compute and return the design equation parameters.
@@ -454,7 +425,7 @@ class GaiaEpochAstrometry:
 
         """
         # Check whether the dataframe is already exploded by device per row
-        is_exploded = GaiaCentroidDataFrame.check_if_is_exploded(self, epoch_data)
+        is_exploded = type(self).check_if_is_exploded(epoch_data)
         self._data_is_exploded = is_exploded
 
         if explode and (self._data_is_exploded is False):
@@ -471,6 +442,28 @@ class GaiaEpochAstrometry:
 
         if source_id is not None:
             self.source_id = source_id
+
+    @classmethod
+    def check_if_is_exploded(cls, epoch_data):
+        """Check whether the dataframe is already exploded.
+
+        Parameters
+        ----------
+        input: pandas dataframe
+            Dataframe to check whether it is exploded.
+
+        Returns
+        -------
+        Boolean
+            True or False if the dataframe is exploded or not.
+
+        """
+        value = epoch_data[cls._time_column].iloc[0]
+        if isinstance(value, str):
+            return False
+        if is_list_like(value):
+            return len(value) == 0
+        return True
 
     @classmethod
     def from_dataframe(cls, df, **kwargs):
@@ -550,8 +543,9 @@ class GaiaEpochAstrometryCu9(GaiaEpochAstrometry):
         """
         columns = ['sourceId', 'obsTimeBaryCorr', 'centroidPosAl', 'centroidPosErrorAl']
         columns += ['scanPosAngle', 'parallaxFactorAl', 'colourFactorAl', 'obsTimeTcb', 'usedByAgisAl']
-        columns += ['agisSourceExcessNoise', 'ccdProcFlags', 'ipdErrorAl', 'nuEffUsedInAstrometry']
-        return df[columns].copy()
+        columns += ['agisSourceExcessNoise', 'ccdProcFlags', 'ipdErrorAl', 'nuEffUsedInAstrometry', 'ra0', 'dec0']
+        df = df.filter(items=columns)
+        return df
 
     @classmethod
     def supdate(cls, df, sourceid, model=None, compute_excess_noise=False):
@@ -578,11 +572,11 @@ class GaiaEpochAstrometryCu9(GaiaEpochAstrometry):
             model = '6p_constrained_colour'
 
         # Check whether the dataframe is already exploded by device per row
-        is_exploded = GaiaCentroidDataFrame.check_if_is_exploded(GaiaEpochAstrometryCu9(df), df)
+        is_exploded = GaiaEpochAstrometryCu9.check_if_is_exploded(df)
 
         df = cls.filter_columns_for_computation(df)
         ea_cu9_df = GaiaEpochAstrometryCu9(df, is_exploded=is_exploded).epoch_data
-        ea_df = ea_cu9_df[ea_cu9_df[GaiaEpochAstrometryCu9(df, is_exploded=True)._source_id_field] == sourceid]
+        ea_df = ea_cu9_df[ea_cu9_df[GaiaEpochAstrometryCu9._source_id_field] == sourceid]
         ea_df.loc[:, 'colourFactorAl'] *= -1e3
         ea = GaiaSourceEpochAstrometryCu9.from_dataframe(ea_df, sourceid, is_exploded=True)
 
@@ -661,7 +655,7 @@ class GaiaEpochAstrometryArchive(GaiaEpochAstrometry):
 
         df = cls.astropy_table_to_df(df)
         epoch_astrometry_cu9 = df[list(cols_archive_to_cu9.keys())].copy()
-        epoch_astrometry_cu9.rename(columns=cols_archive_to_cu9, inplace=True)
+        epoch_astrometry_cu9 = epoch_astrometry_cu9.rename(columns=cols_archive_to_cu9)
         return epoch_astrometry_cu9
 
     @classmethod
@@ -1009,7 +1003,7 @@ class GaiaSourceEpochAstrometryArchive(GaiaEpochAstrometryArchive, GaiaSourceEpo
 
     @classmethod
     def from_gacs_datalink(cls, source_id, format='votable', gaia_data_server='https://gea.esac.esa.int/',
-                           credentials_file=None, data_release='Gaia DR4_INT4', data_structure='RAW',
+                           credentials_file=None, data_release='Gaia DR4', data_structure='DATAMODEL_GAIA',
                            retrieval_type='EPOCH_ASTROMETRY'):
         """Query Gaia Archive to retrive EpochAstrometry data of a specific object.
 
@@ -1040,9 +1034,8 @@ class GaiaSourceEpochAstrometryArchive(GaiaEpochAstrometryArchive, GaiaSourceEpo
                                  retrieval_type=retrieval_type, format=format,
                                  data_structure=data_structure)
         if format == 'votable':
-            epoch_astro_df = ea_data[f"{retrieval_type}-{data_release} {source_id}.xml"][0].to_table().to_pandas()
-            epoch_astro_df = GaiaEpochAstrometryArchive.astropy_table_to_df(epoch_astro_df)
-        if format == 'csv':
-            epoch_astro_df = ea_data[f"{retrieval_type}-{data_release} {source_id}.csv"][0].to_pandas()
+            epoch_astro_df = pd.concat([v[0].to_table().to_pandas() for v in ea_data.values()])
+        else:
+            epoch_astro_df = pd.concat([v[0].to_pandas() for v in ea_data.values()])
 
         return cls.from_dataframe(epoch_astro_df, source_id)
