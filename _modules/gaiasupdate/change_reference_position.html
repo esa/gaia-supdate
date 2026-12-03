@@ -1,0 +1,450 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>gaiasupdate.change_reference_position &mdash; gaiasupdate 1.1.1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=d727d969"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            gaiasupdate
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Usage</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../tools.html">Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../supdate_output_params.html">Output parameters</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Package documentation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../modules.html">gaiasupdate</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Other</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../citation_license.html">Citation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../citation_license.html#license">License</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">gaiasupdate</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">gaiasupdate.change_reference_position</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for gaiasupdate.change_reference_position</h1><div class="highlight"><pre>
+<span></span><span class="c1">#   Copyright (c) European Space Agency, 2026.</span>
+<span class="c1">#</span>
+<span class="c1">#   This file is subject to the terms and conditions defined in file "LICENSE.txt", which</span>
+<span class="c1">#   is part of this source code package. No part of the package, including</span>
+<span class="c1">#   this file, may be copied, modified, propagated, or distributed except according to</span>
+<span class="c1">#   the terms contained in the file "LICENSE.txt".</span>
+
+<span class="sd">"""Module to change the reference position of the epoch data.</span>
+
+<span class="sd">Algorithm from Gaia Data Release 4. The astrometric solution.</span>
+<span class="sd">Appendix D.2. Changing the reference point.</span>
+<span class="sd">"""</span>
+
+<span class="n">__author__</span> <span class="o">=</span> <span class="s2">"Arancha Delgado"</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">astroquery.gaia</span><span class="w"> </span><span class="kn">import</span> <span class="n">GaiaClass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="kn">import</span> <span class="n">nan</span> <span class="k">as</span> <span class="n">NaN</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+<span class="n">warnings</span><span class="o">.</span><span class="n">filterwarnings</span><span class="p">(</span><span class="s2">"ignore"</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="ne">RuntimeWarning</span><span class="p">)</span>
+<span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="n">action</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="ne">FutureWarning</span><span class="p">)</span>
+
+<span class="n">false</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="n">true</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="n">mas2deg</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="mi">3600</span><span class="p">)</span> <span class="o">*</span> <span class="mf">1e-3</span>
+<span class="n">deg2mas</span> <span class="o">=</span> <span class="mf">3.6e+6</span>
+
+
+<div class="viewcode-block" id="create_ref_triad">
+<a class="viewcode-back" href="../../gaiasupdate.html#gaiasupdate.change_reference_position.create_ref_triad">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">create_ref_triad</span><span class="p">(</span><span class="n">ra</span><span class="p">,</span> <span class="n">dec</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Define the reference triad for the chosen reference point RA and Dec.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    ra: float</span>
+<span class="sd">        Right Ascension.</span>
+<span class="sd">    dec: float</span>
+<span class="sd">        Declination.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    The triad p, q, r.</span>
+
+<span class="sd">    """</span>
+    <span class="n">ra_rad</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">deg2rad</span><span class="p">(</span><span class="n">ra</span><span class="p">)</span>
+    <span class="n">dec_rad</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">deg2rad</span><span class="p">(</span><span class="n">dec</span><span class="p">)</span>
+    <span class="n">sin_ra</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">ra_rad</span><span class="p">)</span>
+    <span class="n">cos_ra</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">ra_rad</span><span class="p">)</span>
+    <span class="n">sin_dec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">dec_rad</span><span class="p">)</span>
+    <span class="n">cos_dec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">dec_rad</span><span class="p">)</span>
+
+    <span class="n">p</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="o">-</span><span class="n">sin_ra</span><span class="p">,</span> <span class="n">cos_ra</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">])</span>
+    <span class="n">q</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="o">-</span><span class="n">sin_dec</span> <span class="o">*</span> <span class="n">cos_ra</span><span class="p">,</span> <span class="o">-</span><span class="n">sin_dec</span> <span class="o">*</span> <span class="n">sin_ra</span><span class="p">,</span> <span class="n">cos_dec</span><span class="p">])</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">cos_dec</span> <span class="o">*</span> <span class="n">cos_ra</span><span class="p">,</span> <span class="n">cos_dec</span> <span class="o">*</span> <span class="n">sin_ra</span><span class="p">,</span> <span class="n">sin_dec</span><span class="p">])</span>
+
+    <span class="k">return</span> <span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">r</span></div>
+
+
+
+<div class="viewcode-block" id="compute_new_ref_position">
+<a class="viewcode-back" href="../../gaiasupdate.html#gaiasupdate.change_reference_position.compute_new_ref_position">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">compute_new_ref_position</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">p0</span><span class="p">,</span> <span class="n">q0</span><span class="p">,</span> <span class="n">r0</span><span class="p">,</span> <span class="n">p1</span><span class="p">,</span> <span class="n">q1</span><span class="p">,</span> <span class="n">r1</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Compute epoch astrometry in the position of other source set as reference.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    df: pandas dataframe</span>
+<span class="sd">    p0, q0, r0: narray</span>
+<span class="sd">        Reference triad.</span>
+<span class="sd">    p1, q1, r1: narray</span>
+<span class="sd">        Other position triad.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    Pandas dataframe</span>
+<span class="sd">        Dataframe moved to the new reference position.</span>
+
+<span class="sd">    """</span>
+    <span class="n">p0</span><span class="p">,</span> <span class="n">q0</span><span class="p">,</span> <span class="n">r0</span><span class="p">,</span> <span class="n">p1</span><span class="p">,</span> <span class="n">q1</span><span class="p">,</span> <span class="n">r1</span> <span class="o">=</span> <span class="nb">map</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">,</span> <span class="p">(</span><span class="n">p0</span><span class="p">,</span> <span class="n">q0</span><span class="p">,</span> <span class="n">r0</span><span class="p">,</span> <span class="n">p1</span><span class="p">,</span> <span class="n">q1</span><span class="p">,</span> <span class="n">r1</span><span class="p">),)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">compute_row</span><span class="p">(</span><span class="n">row</span><span class="p">):</span>
+        <span class="n">al</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"centroid_pos_al"</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="n">ac</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"calculated_pos_ac"</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="n">angle</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">deg2rad</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"scan_pos_angle"</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">))</span>
+
+        <span class="n">sin_angle</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span>
+        <span class="n">cos_angle</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span>
+        <span class="n">al_rad</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">deg2rad</span><span class="p">(</span><span class="n">al</span> <span class="o">*</span> <span class="n">mas2deg</span><span class="p">)</span>
+        <span class="n">ac_rad</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">deg2rad</span><span class="p">(</span><span class="n">ac</span> <span class="o">*</span> <span class="n">mas2deg</span><span class="p">)</span>
+
+        <span class="n">a0</span> <span class="o">=</span> <span class="n">al_rad</span> <span class="o">*</span> <span class="n">sin_angle</span> <span class="o">-</span> <span class="n">ac_rad</span> <span class="o">*</span> <span class="n">cos_angle</span>
+        <span class="n">d0</span> <span class="o">=</span> <span class="n">al_rad</span> <span class="o">*</span> <span class="n">cos_angle</span> <span class="o">+</span> <span class="n">ac_rad</span> <span class="o">*</span> <span class="n">sin_angle</span>
+        <span class="n">u</span> <span class="o">=</span> <span class="n">r0</span> <span class="o">+</span> <span class="n">a0</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">p0</span> <span class="o">+</span> <span class="n">d0</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">q0</span>
+        <span class="n">u</span> <span class="o">/=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mf">1.0</span> <span class="o">+</span> <span class="n">a0</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">d0</span><span class="o">**</span><span class="mi">2</span><span class="p">)[:,</span> <span class="kc">None</span><span class="p">]</span>
+
+        <span class="n">denominator</span> <span class="o">=</span> <span class="n">u</span> <span class="o">@</span> <span class="n">r1</span>
+        <span class="n">a1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">rad2deg</span><span class="p">((</span><span class="n">u</span> <span class="o">@</span> <span class="n">p1</span><span class="p">)</span> <span class="o">/</span> <span class="n">denominator</span><span class="p">)</span> <span class="o">*</span> <span class="n">deg2mas</span>
+        <span class="n">d1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">rad2deg</span><span class="p">((</span><span class="n">u</span> <span class="o">@</span> <span class="n">q1</span><span class="p">)</span> <span class="o">/</span> <span class="n">denominator</span><span class="p">)</span> <span class="o">*</span> <span class="n">deg2mas</span>
+
+        <span class="n">c</span> <span class="o">=</span> <span class="p">(</span><span class="n">sin_angle</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">p0</span> <span class="o">+</span> <span class="n">cos_angle</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">q0</span> <span class="o">-</span> <span class="n">al_rad</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">r0</span><span class="p">)</span>
+        <span class="n">c</span> <span class="o">/=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mf">1.0</span> <span class="o">+</span> <span class="n">al_rad</span><span class="o">**</span><span class="mi">2</span><span class="p">)[:,</span> <span class="kc">None</span><span class="p">]</span>
+
+        <span class="n">theta1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arctan2</span><span class="p">(</span><span class="n">c</span> <span class="o">@</span> <span class="n">p1</span><span class="p">,</span> <span class="n">c</span> <span class="o">@</span> <span class="n">q1</span><span class="p">)</span>
+        <span class="n">w1</span> <span class="o">=</span> <span class="n">a1</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">theta1</span><span class="p">)</span> <span class="o">+</span> <span class="n">d1</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">theta1</span><span class="p">)</span>
+        <span class="n">z1</span> <span class="o">=</span> <span class="o">-</span><span class="n">a1</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">theta1</span><span class="p">)</span> <span class="o">+</span> <span class="n">d1</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">theta1</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">rad2deg</span><span class="p">(</span><span class="n">theta1</span><span class="p">),</span> <span class="n">w1</span><span class="p">,</span> <span class="n">z1</span><span class="p">],</span> <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s2">"theta1"</span><span class="p">,</span> <span class="s2">"w1"</span><span class="p">,</span> <span class="s2">"z1"</span><span class="p">],)</span>
+
+    <span class="n">df</span><span class="p">[[</span><span class="s2">"theta1"</span><span class="p">,</span> <span class="s2">"w1"</span><span class="p">,</span> <span class="s2">"z1"</span><span class="p">]]</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">compute_row</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">df</span></div>
+
+
+
+<div class="viewcode-block" id="compute_new_parallax_factors">
+<a class="viewcode-back" href="../../gaiasupdate.html#gaiasupdate.change_reference_position.compute_new_parallax_factors">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">compute_new_parallax_factors</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">p0</span><span class="p">,</span> <span class="n">q0</span><span class="p">,</span> <span class="n">r0</span><span class="p">,</span> <span class="n">p1</span><span class="p">,</span> <span class="n">q1</span><span class="p">,</span> <span class="n">r1</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Compute parallax factors in the reference position p0, q0, r0.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    df: pandas dataframe</span>
+<span class="sd">    p0, q0, r0: narray</span>
+<span class="sd">        Reference triad.</span>
+<span class="sd">    p1, q1, r1: narray</span>
+<span class="sd">        Other position triad.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    Pandas dataframe</span>
+<span class="sd">        Dataframe containg the parallax factors for the given reference position.</span>
+
+<span class="sd">    """</span>
+    <span class="n">tau_a</span> <span class="o">=</span> <span class="mf">499.004783836156</span>
+    <span class="n">af5</span> <span class="o">=</span> <span class="mi">5</span>
+
+    <span class="c1"># Ensure vector arithmetic behaves consistently</span>
+    <span class="n">p0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">p0</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">q0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">q0</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">r0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">r0</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">p1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">p1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">q1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">q1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">r1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">r1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+
+    <span class="c1"># Select only the observation that is eventually stored</span>
+    <span class="n">scan_angle</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"scan_pos_angle"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="p">[</span><span class="n">af5</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">theta1</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"theta1"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="p">[</span><span class="n">af5</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+
+    <span class="n">scan_angle_rad</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">deg2rad</span><span class="p">(</span><span class="n">scan_angle</span><span class="p">)</span>
+    <span class="n">theta1_rad</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">deg2rad</span><span class="p">(</span><span class="n">theta1</span><span class="p">)</span>
+    <span class="n">sin_scan_angle</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">scan_angle_rad</span><span class="p">)</span>
+    <span class="n">cos_scan_angle</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">scan_angle_rad</span><span class="p">)</span>
+
+    <span class="n">parallax_factor_al</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"parallax_factor_al"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">parallax_factor_ac</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"parallax_factor_ac"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">delta_t0</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"obs_time_bary_corr"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span> <span class="o">/</span> <span class="mf">1e9</span>
+    <span class="n">fa0</span> <span class="o">=</span> <span class="p">(</span><span class="n">parallax_factor_al</span> <span class="o">*</span> <span class="n">sin_scan_angle</span> <span class="o">-</span> <span class="n">parallax_factor_ac</span> <span class="o">*</span> <span class="n">cos_scan_angle</span><span class="p">)</span>
+    <span class="n">fd0</span> <span class="o">=</span> <span class="p">(</span><span class="n">parallax_factor_al</span> <span class="o">*</span> <span class="n">cos_scan_angle</span> <span class="o">+</span> <span class="n">parallax_factor_ac</span> <span class="o">*</span> <span class="n">sin_scan_angle</span><span class="p">)</span>
+
+    <span class="n">bG_Au</span> <span class="o">=</span> <span class="p">(</span><span class="o">-</span><span class="n">fa0</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">p0</span> <span class="o">-</span> <span class="n">fd0</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">q0</span> <span class="o">+</span> <span class="p">(</span><span class="n">delta_t0</span> <span class="o">/</span> <span class="n">tau_a</span><span class="p">)[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">r0</span><span class="p">)</span>
+    <span class="n">fa1</span> <span class="o">=</span> <span class="o">-</span><span class="p">(</span><span class="n">bG_Au</span> <span class="o">@</span> <span class="n">p1</span><span class="p">)</span>
+    <span class="n">fd1</span> <span class="o">=</span> <span class="o">-</span><span class="p">(</span><span class="n">bG_Au</span> <span class="o">@</span> <span class="n">q1</span><span class="p">)</span>
+    <span class="n">delta_t1</span> <span class="o">=</span> <span class="p">(</span><span class="n">bG_Au</span> <span class="o">@</span> <span class="n">r1</span><span class="p">)</span> <span class="o">*</span> <span class="n">tau_a</span>
+    <span class="n">sin_theta1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">theta1_rad</span><span class="p">)</span>
+    <span class="n">cos_theta1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">theta1_rad</span><span class="p">)</span>
+
+    <span class="n">df</span><span class="p">[</span><span class="s2">"fw1"</span><span class="p">]</span> <span class="o">=</span> <span class="n">fa1</span> <span class="o">*</span> <span class="n">sin_theta1</span> <span class="o">+</span> <span class="n">fd1</span> <span class="o">*</span> <span class="n">cos_theta1</span>
+    <span class="n">df</span><span class="p">[</span><span class="s2">"fz1"</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="n">fa1</span> <span class="o">*</span> <span class="n">cos_theta1</span> <span class="o">+</span> <span class="n">fd1</span> <span class="o">*</span> <span class="n">sin_theta1</span>
+    <span class="n">df</span><span class="p">[</span><span class="s2">"delta_t1"</span><span class="p">]</span> <span class="o">=</span> <span class="n">delta_t1</span> <span class="o">*</span> <span class="mf">1e9</span>
+
+    <span class="k">return</span> <span class="n">df</span></div>
+
+
+
+<div class="viewcode-block" id="change_ea_ref_position">
+<a class="viewcode-back" href="../../gaiasupdate.html#gaiasupdate.change_reference_position.change_ea_ref_position">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">change_ea_ref_position</span><span class="p">(</span><span class="n">df_ref</span><span class="p">,</span> <span class="n">df_other</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Change the reference position of the data in df_other to df_ref.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    df_ref: pandas dataframe</span>
+<span class="sd">        Dataframe of the epoch astrometry of the refernce source.</span>
+<span class="sd">    df_other: pandas dataframe</span>
+<span class="sd">        Dataframe of the epoch astrometry of the other sources.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    Pandas dataframe.</span>
+<span class="sd">        Dataframe containing the epoch astro of all sources in the reference position.</span>
+
+<span class="sd">    """</span>
+    <span class="n">sourceid_ref</span> <span class="o">=</span> <span class="n">df_ref</span><span class="o">.</span><span class="n">source_id</span><span class="o">.</span><span class="n">unique</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
+
+    <span class="c1"># Create reference triad</span>
+    <span class="n">p0</span><span class="p">,</span> <span class="n">q0</span><span class="p">,</span> <span class="n">r0</span> <span class="o">=</span> <span class="n">create_ref_triad</span><span class="p">(</span><span class="n">df_ref</span><span class="p">[</span><span class="s1">'ra0'</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">()[</span><span class="mi">0</span><span class="p">],</span> <span class="n">df_ref</span><span class="p">[</span><span class="s1">'dec0'</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">()[</span><span class="mi">0</span><span class="p">])</span>
+
+    <span class="n">df_list</span> <span class="o">=</span> <span class="p">[</span><span class="n">df_ref</span><span class="p">]</span>
+
+    <span class="c1"># Change reference position of the epoch data of sources in sourceids_list</span>
+    <span class="k">for</span> <span class="n">sourceid</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="n">df_other</span><span class="o">.</span><span class="n">source_id</span><span class="o">.</span><span class="n">unique</span><span class="p">()):</span>
+
+        <span class="n">df</span> <span class="o">=</span> <span class="n">df_other</span><span class="p">[</span><span class="n">df_other</span><span class="o">.</span><span class="n">source_id</span> <span class="o">==</span> <span class="n">sourceid</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="c1"># Create triads for the other sources</span>
+        <span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">r</span> <span class="o">=</span> <span class="n">create_ref_triad</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s1">'ra0'</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">()[</span><span class="mi">0</span><span class="p">],</span> <span class="n">df</span><span class="p">[</span><span class="s1">'dec0'</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">()[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="c1"># Compute new ref positions</span>
+        <span class="n">df</span> <span class="o">=</span> <span class="n">compute_new_ref_position</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">p0</span><span class="p">,</span> <span class="n">q0</span><span class="p">,</span> <span class="n">r0</span><span class="p">)</span>
+        <span class="c1"># Compute new parallax factors</span>
+        <span class="n">df</span> <span class="o">=</span> <span class="n">compute_new_parallax_factors</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">p0</span><span class="p">,</span> <span class="n">q0</span><span class="p">,</span> <span class="n">r0</span><span class="p">)</span>
+        <span class="c1"># Dataframe with new reference values</span>
+        <span class="n">df_new</span> <span class="o">=</span> <span class="n">dataframe_new_ref</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">sourceid_ref</span><span class="p">)</span>
+        <span class="c1"># Add dataframe to a list</span>
+        <span class="n">df_list</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">df_new</span><span class="p">)</span>
+        <span class="k">del</span> <span class="n">df_new</span>
+
+    <span class="n">df_all</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">df_list</span><span class="p">)</span>
+    <span class="n">df_all</span> <span class="o">=</span> <span class="n">df_all</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">df_all</span></div>
+
+
+
+<div class="viewcode-block" id="dataframe_new_ref">
+<a class="viewcode-back" href="../../gaiasupdate.html#gaiasupdate.change_reference_position.dataframe_new_ref">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">dataframe_new_ref</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">sourceid</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Help to reformat the dataframe containing the parameters computed in the new reference position.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    df: pandas dataframe</span>
+<span class="sd">        Dataframe.</span>
+<span class="sd">    sourceid: source id</span>
+<span class="sd">        Source id.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    Pandas dataframe</span>
+<span class="sd">        Dataframe with fields properly renamed.</span>
+
+<span class="sd">    """</span>
+    <span class="n">cols</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'source_id'</span><span class="p">,</span> <span class="s1">'delta_t1'</span><span class="p">,</span> <span class="s1">'w1'</span><span class="p">,</span> <span class="s1">'z1'</span><span class="p">,</span> <span class="s1">'theta1'</span><span class="p">,</span> <span class="s1">'fw1'</span><span class="p">,</span> <span class="s1">'fz1'</span><span class="p">,</span>
+            <span class="s1">'centroid_pos_error_al'</span><span class="p">,</span> <span class="s1">'colour_factor_al'</span><span class="p">,</span> <span class="s1">'obs_time_tcb'</span><span class="p">,</span> <span class="s1">'used_by_agis_al'</span><span class="p">,</span>
+            <span class="s1">'agis_source_excess_noise'</span><span class="p">,</span> <span class="s1">'ccd_proc_flags'</span><span class="p">,</span> <span class="s1">'ipd_error_al'</span><span class="p">,</span>
+            <span class="s1">'nu_eff_used_in_astrometry'</span><span class="p">,</span> <span class="s1">'transit_id'</span><span class="p">,</span> <span class="s1">'ra0'</span><span class="p">,</span> <span class="s1">'dec0'</span><span class="p">]</span>
+
+    <span class="n">df_new_ref</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">cols</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="n">df_new_ref</span> <span class="o">=</span> <span class="n">df_new_ref</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="s1">'w1'</span><span class="p">:</span> <span class="s1">'centroid_pos_al'</span><span class="p">,</span>
+                                            <span class="s1">'z1'</span><span class="p">:</span> <span class="s1">'calculated_pos_ac'</span><span class="p">,</span>
+                                            <span class="s1">'theta1'</span><span class="p">:</span> <span class="s1">'scan_pos_angle'</span><span class="p">,</span>
+                                            <span class="s1">'fw1'</span><span class="p">:</span> <span class="s1">'parallax_factor_al'</span><span class="p">,</span>
+                                            <span class="s1">'fz1'</span><span class="p">:</span> <span class="s1">'parallax_factor_ac'</span><span class="p">,</span>
+                                            <span class="s1">'delta_t1'</span><span class="p">:</span> <span class="s1">'obs_time_bary_corr'</span><span class="p">})</span>
+    <span class="n">df_new_ref</span><span class="p">[</span><span class="s1">'source_id'</span><span class="p">]</span> <span class="o">=</span> <span class="n">sourceid</span>
+    <span class="k">return</span> <span class="n">df_new_ref</span></div>
+
+
+
+<div class="viewcode-block" id="download_epoch_astro">
+<a class="viewcode-back" href="../../gaiasupdate.html#gaiasupdate.change_reference_position.download_epoch_astro">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">download_epoch_astro</span><span class="p">(</span><span class="n">sourceids_list</span><span class="p">,</span> <span class="n">retrieval_type</span><span class="o">=</span><span class="s1">'EPOCH_ASTROMETRY'</span><span class="p">,</span> <span class="n">data_release</span><span class="o">=</span><span class="s1">'Gaia DR4'</span><span class="p">,</span>
+                         <span class="n">data_server</span><span class="o">=</span><span class="s1">'https://gea.esac.esa.int/'</span><span class="p">,</span> <span class="n">archive_credentials</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Download epoch astrometry data from the Gaia Archive.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    sourceids_list: List</span>
+<span class="sd">        List of source ids for which to download the epoch astrometry.</span>
+<span class="sd">    retrieval_type: String</span>
+<span class="sd">        Options are EPOCH_ASTROMETRY, EPOCH_ASTROMETRY_CROWDED_FIELD, EPOCH_ASTROMETRY_BRIGHT.</span>
+<span class="sd">    data_server: String</span>
+<span class="sd">        Data server to be use. Default: https://gea.esac.esa.int/.</span>
+<span class="sd">    archive_credentials: String</span>
+<span class="sd">        Path to the credentials file location for authenticated users.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    Pandas dataframe</span>
+<span class="sd">        Dataframe</span>
+
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">data_server</span> <span class="o">!=</span> <span class="s1">'https://gea.esac.esa.int/'</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span><span class="n">archive_credentials</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">):</span>
+        <span class="n">Gaia</span> <span class="o">=</span> <span class="n">GaiaClass</span><span class="p">(</span><span class="n">gaia_tap_server</span><span class="o">=</span><span class="n">data_server</span><span class="p">,</span> <span class="n">gaia_data_server</span><span class="o">=</span><span class="n">data_server</span><span class="p">)</span>
+        <span class="n">Gaia</span><span class="o">.</span><span class="n">login</span><span class="p">(</span><span class="n">credentials_file</span><span class="o">=</span><span class="n">archive_credentials</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">Gaia</span> <span class="o">=</span> <span class="n">Gaia</span><span class="p">()</span>
+
+    <span class="n">ea</span> <span class="o">=</span> <span class="n">Gaia</span><span class="o">.</span><span class="n">load_data</span><span class="p">(</span><span class="n">ids</span><span class="o">=</span><span class="n">sourceids_list</span><span class="p">,</span> <span class="n">data_release</span><span class="o">=</span><span class="n">data_release</span><span class="p">,</span>
+                        <span class="n">retrieval_type</span><span class="o">=</span><span class="n">retrieval_type</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s1">'csv'</span><span class="p">,</span>
+                        <span class="n">data_structure</span><span class="o">=</span><span class="s1">'DATAMODEL_GAIA'</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">ea</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">df</span> <span class="o">=</span> <span class="n">arrange_downloded_ea</span><span class="p">(</span><span class="n">ea</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">dictios</span> <span class="o">=</span> <span class="p">[{</span><span class="n">key</span><span class="p">:</span> <span class="n">value</span><span class="p">}</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">ea</span><span class="o">.</span><span class="n">items</span><span class="p">()]</span>
+        <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">arrange_downloded_ea</span><span class="p">(</span><span class="n">ea</span><span class="p">)</span> <span class="k">for</span> <span class="n">ea</span> <span class="ow">in</span> <span class="n">dictios</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">df</span></div>
+
+
+
+<div class="viewcode-block" id="arrange_downloded_ea">
+<a class="viewcode-back" href="../../gaiasupdate.html#gaiasupdate.change_reference_position.arrange_downloded_ea">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">arrange_downloded_ea</span><span class="p">(</span><span class="n">ea</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Arrange the data downloded from the Archive to ease computations in fields containing series.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    ea: pandas dataframe</span>
+<span class="sd">        Dataframe as downloded from the Gaia Archive.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    Pandas dataframe</span>
+<span class="sd">        Dataframe with some datatypes modified.</span>
+
+<span class="sd">    """</span>
+    <span class="n">epoch_astro</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">v</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">to_pandas</span><span class="p">()</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">ea</span><span class="o">.</span><span class="n">values</span><span class="p">()])</span>
+    <span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'source_id'</span><span class="p">,</span> <span class="s1">'obs_time_bary_corr'</span><span class="p">,</span> <span class="s1">'centroid_pos_al'</span><span class="p">,</span> <span class="s1">'centroid_pos_error_al'</span><span class="p">]</span>
+    <span class="n">columns</span> <span class="o">+=</span> <span class="p">[</span><span class="s1">'scan_pos_angle'</span><span class="p">,</span> <span class="s1">'parallax_factor_al'</span><span class="p">,</span> <span class="s1">'colour_factor_al'</span><span class="p">,</span> <span class="s1">'obs_time_tcb'</span><span class="p">,</span> <span class="s1">'used_by_agis_al'</span><span class="p">]</span>
+    <span class="n">columns</span> <span class="o">+=</span> <span class="p">[</span><span class="s1">'agis_source_excess_noise'</span><span class="p">,</span> <span class="s1">'ccd_proc_flags'</span><span class="p">,</span> <span class="s1">'ipd_error_al'</span><span class="p">,</span> <span class="s1">'nu_eff_used_in_astrometry'</span><span class="p">]</span>
+    <span class="n">columns</span> <span class="o">+=</span> <span class="p">[</span><span class="s1">'calculated_pos_ac'</span><span class="p">,</span> <span class="s1">'parallax_factor_ac'</span><span class="p">,</span> <span class="s1">'transit_id'</span><span class="p">,</span> <span class="s1">'ra0'</span><span class="p">,</span> <span class="s1">'dec0'</span><span class="p">]</span>
+    <span class="n">df</span> <span class="o">=</span> <span class="n">epoch_astro</span><span class="p">[</span><span class="n">columns</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+
+    <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">select_dtypes</span><span class="p">(</span><span class="n">include</span><span class="o">=</span><span class="p">[</span><span class="s1">'object'</span><span class="p">,</span> <span class="s1">'string'</span><span class="p">]):</span>
+        <span class="n">df</span><span class="p">[</span><span class="n">col</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'('</span><span class="p">,</span> <span class="s1">'['</span><span class="p">,</span> <span class="n">regex</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">')'</span><span class="p">,</span> <span class="s1">']'</span><span class="p">,</span> <span class="n">regex</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="n">df</span><span class="p">[</span><span class="n">col</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="nb">eval</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
+    <span class="k">return</span> <span class="n">df</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, European Space Agency (ESA).</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

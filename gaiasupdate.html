@@ -6,14 +6,14 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>gaiasupdate.constants module &mdash; gaiasupdate 1.1.0 documentation</title>
+  <title>gaiasupdate.constants module &mdash; gaiasupdate 1.1.1 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=b3e8092d"></script>
+      <script src="_static/documentation_options.js?v=d727d969"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
@@ -59,6 +59,7 @@
 <li class="toctree-l2"><a class="reference internal" href="#module-gaiasupdate.metrics">gaiasupdate.metrics module</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#module-gaiasupdate.solver">gaiasupdate.solver module</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#module-gaiasupdate.utils">gaiasupdate.utils module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#module-gaiasupdate.change_reference_position">gaiasupdate.change_reference_position module</a></li>
 </ul>
 </li>
 </ul>
@@ -1456,6 +1457,158 @@ sextiles equal the single x value.</p>
 <p class="admonition-title">Note</p>
 <p>See GAIA-C3-TN-UB-JP-011, page 9 available at <a class="reference external" href="https://www.cosmos.esa.int/web/gaia/public-dpac-documents">Public DPAC documents</a>.</p>
 </div>
+</dd></dl>
+
+</section>
+<section id="module-gaiasupdate.change_reference_position">
+<span id="gaiasupdate-change-reference-position-module"></span><h1>gaiasupdate.change_reference_position module<a class="headerlink" href="#module-gaiasupdate.change_reference_position" title="Link to this heading"></a></h1>
+<p>Module to change the reference position of the epoch data.</p>
+<p>Algorithm from Gaia Data Release 4. The astrometric solution.
+Appendix D.2. Changing the reference point.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="gaiasupdate.change_reference_position.arrange_downloded_ea">
+<span class="sig-prename descclassname"><span class="pre">gaiasupdate.change_reference_position.</span></span><span class="sig-name descname"><span class="pre">arrange_downloded_ea</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ea</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/gaiasupdate/change_reference_position.html#arrange_downloded_ea"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gaiasupdate.change_reference_position.arrange_downloded_ea" title="Link to this definition"></a></dt>
+<dd><p>Arrange the data downloded from the Archive to ease computations in fields containing series.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ea</strong> (<em>pandas dataframe</em>) – Dataframe as downloded from the Gaia Archive.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Dataframe with some datatypes modified.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Pandas dataframe</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="gaiasupdate.change_reference_position.change_ea_ref_position">
+<span class="sig-prename descclassname"><span class="pre">gaiasupdate.change_reference_position.</span></span><span class="sig-name descname"><span class="pre">change_ea_ref_position</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df_ref</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">df_other</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/gaiasupdate/change_reference_position.html#change_ea_ref_position"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gaiasupdate.change_reference_position.change_ea_ref_position" title="Link to this definition"></a></dt>
+<dd><p>Change the reference position of the data in df_other to df_ref.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>df_ref</strong> (<em>pandas dataframe</em>) – Dataframe of the epoch astrometry of the refernce source.</p></li>
+<li><p><strong>df_other</strong> (<em>pandas dataframe</em>) – Dataframe of the epoch astrometry of the other sources.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Dataframe containing the epoch astro of all sources in the reference position.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Pandas dataframe.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="gaiasupdate.change_reference_position.compute_new_parallax_factors">
+<span class="sig-prename descclassname"><span class="pre">gaiasupdate.change_reference_position.</span></span><span class="sig-name descname"><span class="pre">compute_new_parallax_factors</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r1</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/gaiasupdate/change_reference_position.html#compute_new_parallax_factors"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gaiasupdate.change_reference_position.compute_new_parallax_factors" title="Link to this definition"></a></dt>
+<dd><p>Compute parallax factors in the reference position p0, q0, r0.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>df</strong> (<em>pandas dataframe</em>)</p></li>
+<li><p><strong>p0</strong> (<em>narray</em>) – Reference triad.</p></li>
+<li><p><strong>q0</strong> (<em>narray</em>) – Reference triad.</p></li>
+<li><p><strong>r0</strong> (<em>narray</em>) – Reference triad.</p></li>
+<li><p><strong>p1</strong> (<em>narray</em>) – Other position triad.</p></li>
+<li><p><strong>q1</strong> (<em>narray</em>) – Other position triad.</p></li>
+<li><p><strong>r1</strong> (<em>narray</em>) – Other position triad.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Dataframe containg the parallax factors for the given reference position.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Pandas dataframe</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="gaiasupdate.change_reference_position.compute_new_ref_position">
+<span class="sig-prename descclassname"><span class="pre">gaiasupdate.change_reference_position.</span></span><span class="sig-name descname"><span class="pre">compute_new_ref_position</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r1</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/gaiasupdate/change_reference_position.html#compute_new_ref_position"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gaiasupdate.change_reference_position.compute_new_ref_position" title="Link to this definition"></a></dt>
+<dd><p>Compute epoch astrometry in the position of other source set as reference.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>df</strong> (<em>pandas dataframe</em>)</p></li>
+<li><p><strong>p0</strong> (<em>narray</em>) – Reference triad.</p></li>
+<li><p><strong>q0</strong> (<em>narray</em>) – Reference triad.</p></li>
+<li><p><strong>r0</strong> (<em>narray</em>) – Reference triad.</p></li>
+<li><p><strong>p1</strong> (<em>narray</em>) – Other position triad.</p></li>
+<li><p><strong>q1</strong> (<em>narray</em>) – Other position triad.</p></li>
+<li><p><strong>r1</strong> (<em>narray</em>) – Other position triad.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Dataframe moved to the new reference position.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Pandas dataframe</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="gaiasupdate.change_reference_position.create_ref_triad">
+<span class="sig-prename descclassname"><span class="pre">gaiasupdate.change_reference_position.</span></span><span class="sig-name descname"><span class="pre">create_ref_triad</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ra</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dec</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/gaiasupdate/change_reference_position.html#create_ref_triad"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gaiasupdate.change_reference_position.create_ref_triad" title="Link to this definition"></a></dt>
+<dd><p>Define the reference triad for the chosen reference point RA and Dec.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>ra</strong> (<em>float</em>) – Right Ascension.</p></li>
+<li><p><strong>dec</strong> (<em>float</em>) – Declination.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>The triad p, q, r.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="gaiasupdate.change_reference_position.dataframe_new_ref">
+<span class="sig-prename descclassname"><span class="pre">gaiasupdate.change_reference_position.</span></span><span class="sig-name descname"><span class="pre">dataframe_new_ref</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sourceid</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/gaiasupdate/change_reference_position.html#dataframe_new_ref"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gaiasupdate.change_reference_position.dataframe_new_ref" title="Link to this definition"></a></dt>
+<dd><p>Help to reformat the dataframe containing the parameters computed in the new reference position.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>df</strong> (<em>pandas dataframe</em>) – Dataframe.</p></li>
+<li><p><strong>sourceid</strong> (<em>source id</em>) – Source id.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Dataframe with fields properly renamed.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Pandas dataframe</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="gaiasupdate.change_reference_position.download_epoch_astro">
+<span class="sig-prename descclassname"><span class="pre">gaiasupdate.change_reference_position.</span></span><span class="sig-name descname"><span class="pre">download_epoch_astro</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sourceids_list</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">retrieval_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'EPOCH_ASTROMETRY'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_release</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Gaia</span> <span class="pre">DR4'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_server</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'https://gea.esac.esa.int/'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">archive_credentials</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/gaiasupdate/change_reference_position.html#download_epoch_astro"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gaiasupdate.change_reference_position.download_epoch_astro" title="Link to this definition"></a></dt>
+<dd><p>Download epoch astrometry data from the Gaia Archive.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>sourceids_list</strong> (<em>List</em>) – List of source ids for which to download the epoch astrometry.</p></li>
+<li><p><strong>retrieval_type</strong> (<em>String</em>) – Options are EPOCH_ASTROMETRY, EPOCH_ASTROMETRY_CROWDED_FIELD, EPOCH_ASTROMETRY_BRIGHT.</p></li>
+<li><p><strong>data_server</strong> (<em>String</em>) – Data server to be use. Default: <a class="reference external" href="https://gea.esac.esa.int/">https://gea.esac.esa.int/</a>.</p></li>
+<li><p><strong>archive_credentials</strong> (<em>String</em>) – Path to the credentials file location for authenticated users.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Dataframe</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Pandas dataframe</p>
+</dd>
+</dl>
 </dd></dl>
 
 </section>
