@@ -47,4 +47,14 @@ gaiasupdate.utils module
    :undoc-members:
    :show-inheritance:
 
+gaiasupdate.change_reference_position module
+--------------------------------------------
+
+.. automodule:: gaiasupdate.change_reference_position
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+
+
 
