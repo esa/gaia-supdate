@@ -12,7 +12,7 @@
 [![Documentation](https://github.com//esa/gaia-supdate/actions/workflows/ci_build_documentation.yml/badge.svg)](https://esa.github.io/gaia-supdate)
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.20924676-blue)](https://doi.org/10.5281/zenodo.20924676)
 
-<img src="docs/source/_static/gaia_mission_logo.png" alt="drawing" width="200"/>
+<img src="https://esa.github.io/gaia-supdate/_images/gaia_mission_logo.png" alt="drawing" width="200"/>
 
 # gaiasupdate
 

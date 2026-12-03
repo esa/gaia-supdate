@@ -19,8 +19,14 @@ Tools
 
 Notebooks to show how to use `gaiasupdate` can be found at `https://github.com/esa/gaia-jupyter-notebooks <https://github.com/esa/gaia-jupyter-notebooks>`__ .
 
-There are also tests in this package to show:
+There are also `tests <https://github.com/esa/gaia-supdate/tree/main/tests>`__ included in this package to show:
 
-* Computation of astrometric parameters of a source using epoch data: `Test source update <https://github.com/esa/gaia-supdate/blob/main/tests/test_constrained_colour_update.py>`__
+* the computation of astrometric parameters as DR4;
+* the computation of astrometric parameters including perspective acceleration;
+* the computation of astrometric solutions for crowded fields;
+* the possibility of merging epoch astrometry data from several sources by changing the reference position;
+* connecting to the Gaia Archive and retrieving epoch astrometry data;
+* among other examples.
+
 
 
