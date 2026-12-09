@@ -14,7 +14,7 @@ from collections import OrderedDict
 from numpy.linalg import LinAlgError
 import logging
 import astropy.units as u
-from astroquery.gaia import GaiaClass, Gaia
+from astroquery.gaia import Gaia, GaiaClass
 import pandas as pd
 import numpy as np
 from pandas.api.types import is_list_like
@@ -22,10 +22,8 @@ import ast
 
 from .constants import TCB_REFERENCE_EPOCH, DR4_REFERENCE_EPOCH
 from .solver import DesignEquation
+from .utils import parse_array
 
-from numpy import nan as NaN
-false = False
-true = True
 mas_to_rad = u.milliarcsecond.to(u.rad)
 
 
@@ -114,7 +112,7 @@ class GaiaCentroidDataFrame:
         if type(df.iloc[0][column_to_test_size]) is str:
             for col in df.select_dtypes(include=['object', 'string']):
                 df[col] = df[col].str.replace('(', '[', regex=False).str.replace(')', ']', regex=False)
-                df[col] = df[col].apply(lambda x: np.array(eval(x)))
+                df[col] = df[col].apply(parse_array)
 
         component_index_len = len(df.iloc[0][column_to_test_size])
 
@@ -241,7 +239,12 @@ class GaiaCentroidDataFrame:
             Dataframe containing the columns/types as defined in 'column_types' argument.
 
         """
-        return self._obj.astype(column_dtypes)
+        df = self._obj.copy()
+
+        for col, dtype in column_dtypes.items():
+            if col in df.columns and np.issubdtype(np.dtype(dtype), np.floating):
+                df[col] = df[col].map(lambda x: np.nan if x is np.ma.masked else x)
+        return df.astype(column_dtypes)
 
     def set_relative_time(self):
         """Set new columns for relative time in years and days, including the barycentric correction.
@@ -1028,7 +1031,7 @@ class GaiaSourceEpochAstrometryArchive(GaiaEpochAstrometryArchive, GaiaSourceEpo
             gaia = GaiaClass(gaia_tap_server=gaia_data_server, gaia_data_server=gaia_data_server)
             gaia.login(credentials_file=credentials_file)
         else:
-            gaia = Gaia()
+            gaia = Gaia
 
         ea_data = gaia.load_data(ids=[source_id], data_release=data_release,
                                  retrieval_type=retrieval_type, format=format,
