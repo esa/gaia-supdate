@@ -11,6 +11,8 @@ __author__ = "Johannes Sahlmann"
 
 from collections import OrderedDict
 import numpy as np
+import ast
+import re
 
 
 def fov_from_transit_id(transit_id: int) -> int:
@@ -105,3 +107,36 @@ def decode_transit_acquisition_flag_to_description(flag: int) -> np.ndarray:
     matched_index = np.where(matched_keys != 0)
     description_array = transit_acquisition_flags_decode_values[matched_index]
     return description_array
+
+
+def parse_array(x):
+    """
+    Safely parse a string representation of an array into a NumPy array.
+
+    Converts NaN, nan, and null to None, and lowercase booleans to
+    Python booleans before evaluating the string with ast.literal_eval().
+
+    Parameters
+    ----------
+    x : str
+        String representation of an array.
+
+    Returns
+    -------
+    numpy.ndarray
+        Parsed array with the inferred data type.
+
+    """
+    replacements = {
+        'NaN': 'None',
+        'nan': 'None',
+        'null': 'None',
+        'true': 'True',
+        'false': 'False',
+    }
+    x = re.sub(
+        r'\b(?:NaN|nan|null|true|false)\b',
+        lambda m: replacements[m.group()],
+        x
+    )
+    return np.array(ast.literal_eval(x), dtype=float)

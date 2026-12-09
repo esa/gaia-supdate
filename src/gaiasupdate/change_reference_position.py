@@ -17,13 +17,12 @@ import pandas as pd
 import numpy as np
 from astroquery.gaia import GaiaClass
 from numpy import nan as NaN
+from .utils import parse_array
 
 import warnings
 warnings.filterwarnings("ignore", category=RuntimeWarning)
 warnings.simplefilter(action="ignore", category=FutureWarning)
 
-false = False
-true = True
 mas2deg = (1 / 3600) * 1e-3
 deg2mas = 3.6e+6
 
@@ -310,5 +309,5 @@ def arrange_downloded_ea(ea):
 
     for col in df.select_dtypes(include=['object', 'string']):
         df[col] = df[col].str.replace('(', '[', regex=False).str.replace(')', ']', regex=False)
-        df[col] = df[col].apply(lambda x: np.array(eval(x)))
+        df[col] = df[col].apply(parse_array)
     return df

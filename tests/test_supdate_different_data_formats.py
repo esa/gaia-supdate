@@ -16,7 +16,7 @@ import logging
 import os
 import pandas as pd
 import numpy as np
-from astroquery.gaia import GaiaClass
+from astroquery.gaia import Gaia
 import pytest
 
 from tests.constants import TEST_DATA_ROOT
@@ -69,15 +69,11 @@ def test_astroquery():
     """Test supdate retrieving data using Gaia Astroquery."""
     sourceid = 6910140485597027584
 
-    gaia_data_server = 'https://gea.esac.esa.int/'
     data_release = 'Gaia DR4'
     data_structure = 'DATAMODEL_GAIA'
 
-    gaia = GaiaClass(gaia_tap_server=gaia_data_server, gaia_data_server=gaia_data_server)
-    gaia.login()
-
     # VOTABLE
-    ea_data = gaia.load_data(ids=[sourceid], data_release=data_release, data_structure=data_structure,
+    ea_data = Gaia.load_data(ids=[sourceid], data_release=data_release, data_structure=data_structure,
                              retrieval_type='EPOCH_ASTROMETRY', format='votable')
 
     epoch_astro_df = pd.concat([v[0].to_table().to_pandas() for v in ea_data.values()])
@@ -86,7 +82,7 @@ def test_astroquery():
     assert len(res_vot) == 21
 
     # CSV
-    ea_data_csv = gaia.load_data(ids=[sourceid], data_release=data_release, data_structure=data_structure,
+    ea_data_csv = Gaia.load_data(ids=[sourceid], data_release=data_release, data_structure=data_structure,
                                  retrieval_type='EPOCH_ASTROMETRY', format='csv')
 
     epoch_astro_csv_df = pd.concat([v[0].to_pandas() for v in ea_data_csv.values()])
