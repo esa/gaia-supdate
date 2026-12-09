@@ -5,14 +5,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>gaiasupdate.utils &mdash; gaiasupdate 1.1.1 documentation</title>
+  <title>gaiasupdate.utils &mdash; gaiasupdate 1.1.2 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=d727d969"></script>
+      <script src="../../_static/documentation_options.js?v=7a77a9a5"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/js/theme.js"></script>
@@ -96,6 +96,8 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">OrderedDict</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">ast</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
 
 
 <div class="viewcode-block" id="fov_from_transit_id">
@@ -198,6 +200,42 @@
     <span class="n">matched_index</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">matched_keys</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">)</span>
     <span class="n">description_array</span> <span class="o">=</span> <span class="n">transit_acquisition_flags_decode_values</span><span class="p">[</span><span class="n">matched_index</span><span class="p">]</span>
     <span class="k">return</span> <span class="n">description_array</span></div>
+
+
+
+<div class="viewcode-block" id="parse_array">
+<a class="viewcode-back" href="../../gaiasupdate.html#gaiasupdate.utils.parse_array">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">parse_array</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Safely parse a string representation of an array into a NumPy array.</span>
+
+<span class="sd">    Converts NaN, nan, and null to None, and lowercase booleans to</span>
+<span class="sd">    Python booleans before evaluating the string with ast.literal_eval().</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    x : str</span>
+<span class="sd">        String representation of an array.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    numpy.ndarray</span>
+<span class="sd">        Parsed array with the inferred data type.</span>
+
+<span class="sd">    """</span>
+    <span class="n">replacements</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s1">'NaN'</span><span class="p">:</span> <span class="s1">'None'</span><span class="p">,</span>
+        <span class="s1">'nan'</span><span class="p">:</span> <span class="s1">'None'</span><span class="p">,</span>
+        <span class="s1">'null'</span><span class="p">:</span> <span class="s1">'None'</span><span class="p">,</span>
+        <span class="s1">'true'</span><span class="p">:</span> <span class="s1">'True'</span><span class="p">,</span>
+        <span class="s1">'false'</span><span class="p">:</span> <span class="s1">'False'</span><span class="p">,</span>
+    <span class="p">}</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span>
+        <span class="sa">r</span><span class="s1">'\b(?:NaN|nan|null|true|false)\b'</span><span class="p">,</span>
+        <span class="k">lambda</span> <span class="n">m</span><span class="p">:</span> <span class="n">replacements</span><span class="p">[</span><span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">()],</span>
+        <span class="n">x</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">ast</span><span class="o">.</span><span class="n">literal_eval</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span></div>
 
 </pre></div>
 

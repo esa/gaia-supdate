@@ -5,14 +5,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>gaiasupdate.change_reference_position &mdash; gaiasupdate 1.1.1 documentation</title>
+  <title>gaiasupdate.change_reference_position &mdash; gaiasupdate 1.1.2 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=d727d969"></script>
+      <script src="../../_static/documentation_options.js?v=7a77a9a5"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/js/theme.js"></script>
@@ -100,15 +100,14 @@
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">astroquery.gaia</span><span class="w"> </span><span class="kn">import</span> <span class="n">GaiaClass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">astroquery.gaia</span><span class="w"> </span><span class="kn">import</span> <span class="n">Gaia</span><span class="p">,</span> <span class="n">GaiaClass</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="kn">import</span> <span class="n">nan</span> <span class="k">as</span> <span class="n">NaN</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_array</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
 <span class="n">warnings</span><span class="o">.</span><span class="n">filterwarnings</span><span class="p">(</span><span class="s2">"ignore"</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="ne">RuntimeWarning</span><span class="p">)</span>
 <span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="n">action</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="ne">FutureWarning</span><span class="p">)</span>
 
-<span class="n">false</span> <span class="o">=</span> <span class="kc">False</span>
-<span class="n">true</span> <span class="o">=</span> <span class="kc">True</span>
 <span class="n">mas2deg</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="mi">3600</span><span class="p">)</span> <span class="o">*</span> <span class="mf">1e-3</span>
 <span class="n">deg2mas</span> <span class="o">=</span> <span class="mf">3.6e+6</span>
 
@@ -371,12 +370,12 @@
 
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="p">(</span><span class="n">data_server</span> <span class="o">!=</span> <span class="s1">'https://gea.esac.esa.int/'</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span><span class="n">archive_credentials</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">):</span>
-        <span class="n">Gaia</span> <span class="o">=</span> <span class="n">GaiaClass</span><span class="p">(</span><span class="n">gaia_tap_server</span><span class="o">=</span><span class="n">data_server</span><span class="p">,</span> <span class="n">gaia_data_server</span><span class="o">=</span><span class="n">data_server</span><span class="p">)</span>
-        <span class="n">Gaia</span><span class="o">.</span><span class="n">login</span><span class="p">(</span><span class="n">credentials_file</span><span class="o">=</span><span class="n">archive_credentials</span><span class="p">)</span>
+        <span class="n">gaia</span> <span class="o">=</span> <span class="n">GaiaClass</span><span class="p">(</span><span class="n">gaia_tap_server</span><span class="o">=</span><span class="n">data_server</span><span class="p">,</span> <span class="n">gaia_data_server</span><span class="o">=</span><span class="n">data_server</span><span class="p">)</span>
+        <span class="n">gaia</span><span class="o">.</span><span class="n">login</span><span class="p">(</span><span class="n">credentials_file</span><span class="o">=</span><span class="n">archive_credentials</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="n">Gaia</span> <span class="o">=</span> <span class="n">Gaia</span><span class="p">()</span>
+        <span class="n">gaia</span> <span class="o">=</span> <span class="n">Gaia</span>
 
-    <span class="n">ea</span> <span class="o">=</span> <span class="n">Gaia</span><span class="o">.</span><span class="n">load_data</span><span class="p">(</span><span class="n">ids</span><span class="o">=</span><span class="n">sourceids_list</span><span class="p">,</span> <span class="n">data_release</span><span class="o">=</span><span class="n">data_release</span><span class="p">,</span>
+    <span class="n">ea</span> <span class="o">=</span> <span class="n">gaia</span><span class="o">.</span><span class="n">load_data</span><span class="p">(</span><span class="n">ids</span><span class="o">=</span><span class="n">sourceids_list</span><span class="p">,</span> <span class="n">data_release</span><span class="o">=</span><span class="n">data_release</span><span class="p">,</span>
                         <span class="n">retrieval_type</span><span class="o">=</span><span class="n">retrieval_type</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s1">'csv'</span><span class="p">,</span>
                         <span class="n">data_structure</span><span class="o">=</span><span class="s1">'DATAMODEL_GAIA'</span><span class="p">)</span>
 
@@ -415,7 +414,7 @@
 
     <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">select_dtypes</span><span class="p">(</span><span class="n">include</span><span class="o">=</span><span class="p">[</span><span class="s1">'object'</span><span class="p">,</span> <span class="s1">'string'</span><span class="p">]):</span>
         <span class="n">df</span><span class="p">[</span><span class="n">col</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'('</span><span class="p">,</span> <span class="s1">'['</span><span class="p">,</span> <span class="n">regex</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">')'</span><span class="p">,</span> <span class="s1">']'</span><span class="p">,</span> <span class="n">regex</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-        <span class="n">df</span><span class="p">[</span><span class="n">col</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="nb">eval</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
+        <span class="n">df</span><span class="p">[</span><span class="n">col</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">parse_array</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">df</span></div>
 
 </pre></div>

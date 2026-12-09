@@ -6,14 +6,14 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>gaiasupdate.constants module &mdash; gaiasupdate 1.1.1 documentation</title>
+  <title>gaiasupdate.constants module &mdash; gaiasupdate 1.1.2 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=d727d969"></script>
+      <script src="_static/documentation_options.js?v=7a77a9a5"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
@@ -1457,6 +1457,25 @@ sextiles equal the single x value.</p>
 <p class="admonition-title">Note</p>
 <p>See GAIA-C3-TN-UB-JP-011, page 9 available at <a class="reference external" href="https://www.cosmos.esa.int/web/gaia/public-dpac-documents">Public DPAC documents</a>.</p>
 </div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="gaiasupdate.utils.parse_array">
+<span class="sig-prename descclassname"><span class="pre">gaiasupdate.utils.</span></span><span class="sig-name descname"><span class="pre">parse_array</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/gaiasupdate/utils.html#parse_array"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gaiasupdate.utils.parse_array" title="Link to this definition"></a></dt>
+<dd><p>Safely parse a string representation of an array into a NumPy array.</p>
+<p>Converts NaN, nan, and null to None, and lowercase booleans to
+Python booleans before evaluating the string with ast.literal_eval().</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>x</strong> (<em>str</em>) – String representation of an array.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Parsed array with the inferred data type.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>numpy.ndarray</p>
+</dd>
+</dl>
 </dd></dl>
 
 </section>
