@@ -15,7 +15,7 @@ __author__ = "Arancha Delgado"
 
 import pandas as pd
 import numpy as np
-from astroquery.gaia import GaiaClass
+from astroquery.gaia import Gaia, GaiaClass
 from numpy import nan as NaN
 from .utils import parse_array
 
@@ -268,12 +268,12 @@ def download_epoch_astro(sourceids_list, retrieval_type='EPOCH_ASTROMETRY', data
 
     """
     if (data_server != 'https://gea.esac.esa.int/') or (archive_credentials is not None):
-        Gaia = GaiaClass(gaia_tap_server=data_server, gaia_data_server=data_server)
-        Gaia.login(credentials_file=archive_credentials)
+        gaia = GaiaClass(gaia_tap_server=data_server, gaia_data_server=data_server)
+        gaia.login(credentials_file=archive_credentials)
     else:
-        Gaia = Gaia()
+        gaia = Gaia
 
-    ea = Gaia.load_data(ids=sourceids_list, data_release=data_release,
+    ea = gaia.load_data(ids=sourceids_list, data_release=data_release,
                         retrieval_type=retrieval_type, format='csv',
                         data_structure='DATAMODEL_GAIA')
 
